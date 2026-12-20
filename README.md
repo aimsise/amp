@@ -58,7 +58,7 @@ Right-sizing overrides everything. amp is opt-in, lean, and self-contained
 ## Why amp — verified, not vibes
 
 In a blind head-to-head against an always-on prompt optimizer, amp **scored
-higher in every category** (mean result-quality delta **+1.35 vs +0.00**, judged
+higher in every category** (mean result-quality delta **+1.39 vs −0.06**, judged
 blind across three lenses). The reusable harness, test set, and full results live in
 [`evals/`](evals/).
 
