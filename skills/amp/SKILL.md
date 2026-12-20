@@ -33,33 +33,32 @@ nothing — handle the request as if this skill were absent.
    you inject below.
 2. **Classify** in one line: `trivial | implement | debug | design | research |
    review`.
-3. **Trivial → inject nothing.** Just answer directly. Do not orchestrate.
+3. **Trivial → inject nothing.** Just answer directly.
 4. **Otherwise, splice** the task type's word set (see
-   `references/wordbank.md`) into ONE enriched prompt. Fill only the slots that
+   `references/wordbank.md`) into one enriched prompt. Fill only the slots that
    are obvious at a glance — a SoT path if one is named or clearly present, a
    test command if obvious, the scope from the request. If a slot is not
-   obvious, write a one-line assumption instead; do NOT interrogate the user. The
+   obvious, write a one-line assumption instead; do not interrogate the user. The
    one exception: if the prompt names no target at all (e.g. "make it better",
-   "it's not working") and nothing in context resolves one, ask ONE tight
+   "it's not working") and nothing in context resolves one, ask one tight
    clarifying question rather than invent a target. But if it points at
    something — "this function", "my PR", "the X" — assume that resolves in the
    live session and proceed; do not clarify.
 5. **Show one line** for transparency, not as a gate:
    `amp → <the enriched prompt>`.
-6. **Run** the enriched prompt. If the raw request itself asks for an
-   irreversible or outward-facing action (commit, push, deploy, send), the
-   stop-word you injected means: surface it and confirm first — do not just do
-   it.
+6. **Run** the enriched prompt. An irreversible or outward-facing action that
+   the request itself names (commit, push, deploy, send) is part of the task —
+   do it. Confirm first only before such an action that the request did not
+   ask for.
 
 ## Right-sizing (this overrides everything)
 
 Match the words to the task. **Adding multi-agent orchestration, an adversarial
-panel, or a heavy verification ritual to a small or lean task LOWERS quality** —
+panel, or a heavy verification ritual to a small or lean task lowers quality** —
 omit them. Default to the lightest set that still grounds, scopes, and checks.
-Prefer a task-specific verification you can name over the generic revert-flip
-template. A capable model already grounds, verifies, and withholds destructive
-actions on its own; only inject the words that genuinely add to what it would
-already do.
+Prefer a task-specific verification you can name over a generic template. A
+capable model already grounds, verifies, and withholds destructive actions on
+its own; only inject the words that genuinely add to what it would already do.
 
 ## Keep it lean
 
@@ -67,9 +66,10 @@ No confirmation card, no clarify-gate process, no orchestration-shape spec, no
 reporting template. Inject words, run, report normally. Inherit repo conventions
 (language, PII, branch/commit) from the project's agent instruction file
 (`AGENTS.md`, `CLAUDE.md`, or equivalent) when present; otherwise use neutral
-safe defaults (English for tracked artifacts, a branch named `amp/<slug>`, no
-PII in tracked files).
+safe defaults (English for tracked artifacts, no PII in tracked files). Do not
+create a branch or a commit, or write a design or research document to a file,
+unless the request asks for it.
 
 ## Self-containment
 
-amp depends only on core tools. It MUST NOT invoke or rely on any other skill.
+amp depends only on core tools. It does not invoke or rely on any other skill.
