@@ -41,8 +41,9 @@ table`.
 
 amp classifies the prompt (`trivial | implement | debug | design | research |
 review`), splices in the right-sized word set (listed in
-[`skills/amp/SKILL.md`](skills/amp/SKILL.md)), shows the enriched prompt on
-one line for transparency, and runs it. Trivial and conversational prompts pass
+[`skills/amp/SKILL.md`](skills/amp/SKILL.md)), and runs it. On an explicit call it first shows
+the enriched prompt on one line (`amp → …`); when the agent applied it on its
+own, it reports the assumptions it made instead. Trivial and conversational prompts pass
 straight through untouched.
 
 ## How it works
