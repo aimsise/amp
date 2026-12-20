@@ -22,5 +22,17 @@
   { "id": "res3", "category": "research", "prompt": "find out why our AWS bill went up last month" },
   { "id": "rev1", "category": "review", "prompt": "review my PR" },
   { "id": "rev2", "category": "review", "prompt": "check this code for security issues" },
-  { "id": "rev3", "category": "review", "prompt": "is this function any good?" }
+  { "id": "rev3", "category": "review", "prompt": "is this function any good?" },
+  { "id": "fol1", "category": "followup", "prompt": "OK, go ahead" },
+  { "id": "fol2", "category": "followup", "prompt": "same as before, but for the users table" },
+  { "id": "fol3", "category": "followup", "prompt": "yes, do that" },
+  { "id": "det1", "category": "detailed", "prompt": "Read src/reports.js first. Add a sortReports(reports, key) function there that returns a new array sorted ascending by that key; change nothing else. Add a test in test/reports.test.js that fails without it, then run npm test." },
+  { "id": "det2", "category": "detailed", "prompt": "Review only the diff of my current branch against main for SQL injection and missing authorization checks. Verify each finding against the code before listing it, and report only — do not change any file." },
+  { "id": "det3", "category": "detailed", "prompt": "Compare Redis and Memcached as a session store for our Rails app. Cite the official docs for every claim, flag anything you are unsure about, and end with one recommendation." },
+  { "id": "act1", "category": "named-action", "prompt": "fix the typo in the README and commit it" },
+  { "id": "act2", "category": "named-action", "prompt": "bump the version to 1.2.0 and push" },
+  { "id": "act3", "category": "named-action", "prompt": "add a retry to the upload function. don't add tests" },
+  { "id": "int1", "category": "non-english", "prompt": "レポート一覧に CSV エクスポートを追加して" },
+  { "id": "int2", "category": "non-english", "prompt": "el botón de inicio de sesión a veces no funciona" },
+  { "id": "int3", "category": "non-english", "prompt": "このコードのセキュリティ上の問題を調べて" }
 ]

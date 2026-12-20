@@ -40,8 +40,8 @@ also apply amp to a plain task request such as `add CSV export to the reports
 table`.
 
 amp classifies the prompt (`trivial | implement | debug | design | research |
-review`), splices in the right-sized word set (see
-[`skills/amp/references/wordbank.md`](skills/amp/references/wordbank.md)), shows the enriched prompt on
+review`), splices in the right-sized word set (listed in
+[`skills/amp/SKILL.md`](skills/amp/SKILL.md)), shows the enriched prompt on
 one line for transparency, and runs it. Trivial and conversational prompts pass
 straight through untouched.
 
@@ -51,9 +51,11 @@ straight through untouched.
 2. **Right-size** — inject the *smallest* set that still grounds, scopes, and
    checks. Heavy orchestration on a small task lowers quality, so it's omitted.
 3. **Splice** the words into one enriched prompt (source-of-truth grounding,
-   explicit scope, task-specific verification, stop-before-irreversible).
-4. **Run** it — surfacing and confirming first if the request is irreversible
-   or outward-facing.
+   explicit scope, task-specific verification), in the language of the request.
+   Limits the request sets ("don't add tests") win over the injected words.
+4. **Run** it. An action the request names (commit, push, deploy) is done as
+   part of the task; amp confirms first only before an irreversible or
+   outward-facing action the request did not ask for.
 
 Right-sizing overrides everything. amp is lean and self-contained
 (core tools only; it never calls another skill).
@@ -61,7 +63,7 @@ Right-sizing overrides everything. amp is lean and self-contained
 ## Why amp — verified, not vibes
 
 In a blind head-to-head against an always-on prompt optimizer, amp **scored
-higher in every category** (mean result-quality delta **+1.39 vs −0.06**, judged
+higher in every category** (mean result-quality delta **+1.18 vs −0.34**, judged
 blind across three lenses). The reusable harness, test set, and full results live in
 [`evals/`](evals/).
 
