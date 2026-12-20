@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Structural validators (Node built-ins only, no deps):
 //   1. SKILL.md frontmatter parses and has non-empty name + description.
-//   2. testset.json is an array of exactly 24 items, each with non-empty
-//      id/category/prompt, and exactly 8 distinct categories.
+//   2. testset.json is an array of items with non-empty id/category/prompt and
+//      unique ids, covering the required categories with 3 items each.
 //   3. Skill structure: SKILL.md exists and every in-repo file it references
 //      exists.
 //   4. Markdown relative-link check: every relative/in-repo link target in any
@@ -69,6 +69,15 @@ function parseFrontmatter(text) {
   if (!fm) { fail(C, 'no YAML frontmatter block found in ' + SKILL_PATH); return; }
   if (!fm.name || !fm.name.trim()) fail(C, 'frontmatter `name` is missing or empty');
   if (!fm.description || !fm.description.trim()) fail(C, 'frontmatter `description` is missing or empty');
+  // Portability: only the two fields every Agent Skills host documents, within
+  // the tightest documented limits.
+  const extra = Object.keys(fm).filter((k) => k !== 'name' && k !== 'description');
+  if (extra.length) fail(C, 'frontmatter has fields other than name and description: ' + extra.join(', '));
+  if (fm.name && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fm.name)) fail(C, 'frontmatter `name` must be lowercase letters, digits and single hyphens');
+  if (fm.name && fm.name.length > 64) fail(C, 'frontmatter `name` is longer than 64 characters');
+  if (fm.name && fm.name !== posix.basename(dirname(SKILL_PATH))) fail(C, 'frontmatter `name` does not match the skill directory name');
+  if (fm.description && fm.description.length > 1024) fail(C, 'frontmatter `description` is longer than 1024 characters (' + fm.description.length + ')');
+  if (fm.description && /<[^>]+>/.test(fm.description)) fail(C, 'frontmatter `description` contains an XML-like tag');
   if (fm.name && fm.description) ok(C, 'name="' + fm.name + '", description present (' + fm.description.length + ' chars)');
 })();
 
@@ -81,7 +90,6 @@ function parseFrontmatter(text) {
   try { data = JSON.parse(read(path)); }
   catch (e) { fail(C, path + ' is not valid JSON: ' + e.message); return; }
   if (!Array.isArray(data)) { fail(C, path + ' is not a JSON array'); return; }
-  if (data.length !== 24) fail(C, 'expected exactly 24 items, found ' + data.length);
   const cats = new Set();
   data.forEach((item, idx) => {
     for (const k of ['id', 'category', 'prompt']) {
@@ -89,8 +97,17 @@ function parseFrontmatter(text) {
     }
     if (typeof item.category === 'string' && item.category.trim()) cats.add(item.category);
   });
-  if (cats.size !== 8) fail(C, 'expected exactly 8 distinct categories, found ' + cats.size + ' (' + [...cats].join(', ') + ')');
-  if (data.length === 24 && cats.size === 8) ok(C, '24 items, 8 categories (' + [...cats].sort().join(', ') + ')');
+  const required = ['trivial', 'social', 'ambiguous', 'implement', 'debug', 'design', 'research', 'review',
+    'followup', 'detailed', 'named-action', 'non-english'];
+  for (const c of required) if (!cats.has(c)) fail(C, 'required category missing: ' + c);
+  const ids = data.map((item) => item.id);
+  if (new Set(ids).size !== ids.length) fail(C, 'duplicate item ids');
+  let uneven = 0;
+  for (const c of cats) {
+    const n = data.filter((item) => item.category === c).length;
+    if (n !== 3) { fail(C, 'category ' + c + ' has ' + n + ' items, expected 3'); uneven++; }
+  }
+  if (required.every((c) => cats.has(c)) && uneven === 0) ok(C, data.length + ' items, ' + cats.size + ' categories (' + [...cats].sort().join(', ') + ')');
 })();
 
 // --- Check 3: Skill structure (SKILL.md + referenced in-repo files) ---------

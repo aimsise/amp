@@ -5,7 +5,7 @@
 // as a DELTA versus running the raw prompt as-is (-3..+3). Tool identity is hidden
 // from judges and A/B order is counterbalanced by item index.
 //
-// Run it (from a Claude Code session, with ultracode / Workflow available):
+// Run it (from a Claude Code session with the Workflow tool available):
 //   Workflow({ scriptPath: "<this file>", args: {
 //     ampSpec:  "<full text of the home skill's SKILL.md (+ any references)>",
 //     optSpec:  "<full text of the opponent skill>",
@@ -16,6 +16,8 @@
 // To isolate ONE side's change across runs (e.g. only the home skill changed),
 // pin the other side: pass `optCache` = { id: {action,rewrite,note}, ... } from a
 // prior run's items[] and the harness will reuse it instead of regenerating.
+// Items missing from `optCache` are regenerated from `optSpec`, so pass both
+// when the test set has grown since that run.
 
 export const meta = {
   name: 'prompt-rewriter-duel',
@@ -29,7 +31,7 @@ export const meta = {
 const cfg = (typeof args === 'string') ? JSON.parse(args) : args
 const { ampSpec, optSpec, testset, optCache } = cfg
 log('Loaded ' + (testset ? testset.length : 0) + ' prompts; home spec ' + (ampSpec ? ampSpec.length : 0) +
-    ' chars, opponent ' + (optCache ? '(pinned cache of ' + Object.keys(optCache).length + ')' : optSpec.length + ' chars'))
+    ' chars, opponent ' + (optCache ? '(pinned cache of ' + Object.keys(optCache).length + ')' : (optSpec || '').length + ' chars'))
 
 const REWRITE_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['action', 'rewrite', 'note'],
@@ -85,7 +87,7 @@ const results = await pipeline(
   async (item) => {
     const [ampOut, optOut] = await parallel([
       () => agent(ampPrompt(ampSpec, item.prompt), { label: 'home:' + item.id, phase: 'Rewrite', schema: REWRITE_SCHEMA }),
-      () => optCache
+      () => (optCache && optCache[item.id])
         ? Promise.resolve(optCache[item.id])
         : agent(optPrompt(optSpec, item.prompt), { label: 'opp:' + item.id, phase: 'Rewrite', schema: REWRITE_SCHEMA }),
     ])

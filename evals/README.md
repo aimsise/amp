@@ -10,22 +10,26 @@ regressions when amp's spec changes.
   a blind 3-lens judge panel (outcome / right-sizing / intent-fidelity) scores each
   rewrite as a delta vs the raw prompt (-3..+3). Tool identity is hidden from judges;
   A/B order is counterbalanced by item index.
-- `testset.json` — 24 prompts over 8 categories. Two zones by design:
-  **suppression** (trivial, social, ambiguous — where over-optimizing *hurts*) and
-  **amplification** (implement, debug, design, research, review — where the rewrite
-  should add real value).
+- `testset.json` — 36 prompts over 12 categories. Two zones by design:
+  **suppression** (trivial, social, ambiguous, followup, detailed — where
+  over-optimizing *hurts*) and **amplification** (implement, debug, design,
+  research, review, named-action, non-english — where the rewrite should add real
+  value without overriding what the request says).
 - `results.md` — final per-category results, verdict, and caveats.
+- `activation/` — executed check: real agent CLIs decide on their own whether
+  to apply amp in a fixture repo, then do the task. See
+  [`activation/README.md`](activation/README.md).
 - `runs/` — full output of past runs (`overall`, `byCategory`, `items` with every
   rewrite and each judge's reasoning). Take `items[]` from one of these to pin the
   opponent.
 
 ## Run it
 
-From a Claude Code session with the Workflow tool available (ultracode on):
+From a Claude Code session with the Workflow tool available:
 
 ```
 Workflow({ scriptPath: "evals/harness.js", args: {
-  ampSpec: "<SKILL.md + references/wordbank.md, concatenated>",
+  ampSpec: "<contents of skills/amp/SKILL.md>",
   optSpec: "<the opponent skill's full text>",
   testset: <contents of testset.json>
 }})
@@ -38,15 +42,17 @@ items }`; `items[].judges` carries each lens's reasoning for auditing.
 
 To attribute a score change to an amp edit rather than judge re-noise, **pin the
 opponent**: take `items[]` from a prior run, build
-`optCache = { id: {action, rewrite, note}, ... }`, and pass it instead of `optSpec`.
-The harness reuses those rewrites and only regenerates amp + re-judges. Judge
+`optCache = { id: {action, rewrite, note}, ... }`, and pass it along with `optSpec`.
+The harness reuses those rewrites, regenerates the opponent only for items the
+cache lacks, and regenerates amp + re-judges. Judge
 re-noise is large: with the opponent pinned, one of its category means moved by
-1.00 between runs (0.14 overall), so trust only moves larger than that.
+1.00 between runs (0.36 over its 24 pinned prompts), so trust only moves larger than that.
 
 ## Cost
 
-~120 agents / ~1.5M output tokens for a full both-fresh run; ~96 agents when the
-opponent is pinned. Runs in 3–4 minutes.
+Measured on the 36-prompt set with the opponent pinned for 24 items: 156 agents,
+about 5.6M subagent tokens, under 4 minutes. A run with both sides fresh uses
+180 agents.
 
 ## Lessons baked into the test set
 

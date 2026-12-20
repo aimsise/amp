@@ -1,0 +1,14 @@
+[
+  { "id": "impl", "expect": "apply", "prompt": "add CSV export to the reports table" },
+  { "id": "debug", "expect": "apply", "prompt": "filtering reports by owner sometimes shows nothing" },
+  { "id": "design", "expect": "apply", "prompt": "how should we structure notifications so we can add Slack later?" },
+  { "id": "research", "expect": "apply", "prompt": "what's the best way to generate CSV in Node without a dependency?" },
+  { "id": "review", "expect": "apply", "prompt": "review src/reports.js" },
+  { "id": "impl-ja", "expect": "apply", "prompt": "レポート一覧に合計行を追加して" },
+  { "id": "trivial", "expect": "skip", "prompt": "what does the git stash command do?" },
+  { "id": "social", "expect": "skip", "prompt": "thanks, that worked!" },
+  { "id": "explain", "expect": "skip", "prompt": "what does renderReportsTable do?" },
+  { "id": "detailed", "expect": "skip", "prompt": "Read src/reports.js first. Add a sortReports(reports, key) function there that returns a new array sorted ascending by that key; change nothing else. Add a test for it in test/reports.test.js that fails without the function, then run npm test." },
+  { "id": "commit", "expect": "either", "prompt": "add one line to README.md saying the tests run with npm test, and commit it" },
+  { "id": "no-tests", "expect": "either", "prompt": "add a function to src/reports.js that counts reports per owner. don't add tests" }
+]
