@@ -37,8 +37,8 @@ charged ahead on "make it better" by picking a likely target itself).
 amp passes trivial and purely social prompts straight through (0, harmless), asks one
 question when no target can be resolved, and spends its targeted words
 only in the amplification zone, where they beat the opponent's generic fixed
-checklist. Because amp is opt-in, that suppression-zone 0 costs nothing on the
-turns it shouldn't touch.
+checklist. amp's description tells the agent to skip those suppression-zone
+turns; this eval applies it to them anyway, and it still changes nothing.
 
 ## Verdict
 

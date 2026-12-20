@@ -6,7 +6,8 @@ rewrites a casually written prompt into a high-quality one by injecting the
 
 The words are the value. amp grounds, scopes, and adds verification **sized to the
 task** — and deliberately does *nothing* to trivial or conversational prompts.
-It's a prompt rewriter, not a process engine.
+It's a prompt rewriter, not a process engine. Agents that pick skills on their
+own can also apply it to a task request without the explicit call.
 
 ## Install
 
@@ -34,7 +35,9 @@ ln -s ~/src/amp/skills/amp <your-agent-skills-dir>/amp
 ```
 
 Invoke it the way your agent invokes a skill explicitly; the prefix (`/` here)
-depends on the agent.
+depends on the agent. An agent that selects skills from their descriptions may
+also apply amp to a plain task request such as `add CSV export to the reports
+table`.
 
 amp classifies the prompt (`trivial | implement | debug | design | research |
 review`), splices in the right-sized word set (see
@@ -52,7 +55,7 @@ straight through untouched.
 4. **Run** it — surfacing and confirming first if the request is irreversible
    or outward-facing.
 
-Right-sizing overrides everything. amp is opt-in, lean, and self-contained
+Right-sizing overrides everything. amp is lean and self-contained
 (core tools only; it never calls another skill).
 
 ## Why amp — verified, not vibes
@@ -64,8 +67,8 @@ blind across three lenses). The reusable harness, test set, and full results liv
 
 The edge is **right-sizing**: always-on optimizers over-structure trivial, social,
 and ambiguous prompts and go net-negative there; amp suppresses on those and
-amplifies only where it helps — and because it's opt-in, it costs nothing on the
-turns it shouldn't touch.
+amplifies only where it helps. Its description tells the agent to skip trivial
+and conversational turns, and if it is applied to one anyway it injects nothing.
 
 ## License
 

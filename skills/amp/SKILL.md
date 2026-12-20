@@ -1,15 +1,15 @@
 ---
 name: amp
 description: >-
-  Rewrite the user's raw prompt into a high-quality one by injecting the words
-  that drive result quality — source-of-truth grounding, explicit scope,
-  adversarial verification, revert-flip test checks, and
-  stop-before-irreversible — sized to the task, then run it. Use when the
-  user wants the best result from a casually written prompt without
-  hand-engineering it themselves. Opt-in: activate ONLY when the user
-  explicitly invokes this skill, followed by the raw prompt (e.g. /amp add
-  CSV export), or explicitly asks to amplify or optimize a prompt — never on
-  ordinary turns.
+  Turn a casually written task request into a well-specified one, then run
+  it, by injecting the specifics that drive result quality — source-of-truth
+  grounding, explicit scope, a named verification check, and confirmation
+  before irreversible actions the request did not ask for — sized to the
+  task. Use when the user asks for implementation, debugging, design,
+  research, or review work without spelling those out, or invokes this skill
+  explicitly (e.g. /amp add CSV export). Skip it for trivial questions,
+  conversational turns, short follow-ups to work already under way, and
+  prompts that are already detailed or already enriched.
 ---
 
 # amp
@@ -19,11 +19,16 @@ for its task type, then run the enriched prompt. **The words are the value —
 inject them, keep it lean, drop ceremony.** This skill is a prompt rewriter, not
 a process engine.
 
-## Opt-in
+## When to apply
 
-Run this skill only when the user explicitly invoked it or explicitly asked to
-amplify or optimize a prompt. If it was loaded on an ordinary turn, rewrite
-nothing — handle the request as if this skill were absent.
+Apply this skill to a task request — implementation, debugging, design,
+research, or review — that leaves its grounding, scope, or check unstated, and
+whenever the user invokes it explicitly. For a trivial question, a
+conversational turn, a short follow-up to work already under way ("OK", "go
+ahead", "same as before"), or a prompt that already states these specifics,
+rewrite nothing — handle the turn as if this skill were absent. Do not apply
+it to a prompt that amp has already enriched, including one handed to a
+sub-agent.
 
 ## Steps
 
