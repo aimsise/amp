@@ -1,38 +1,42 @@
 # amp word bank
 
-The minimal quality-driving words to inject per task type. These are concise
-instructions, not decoration. Inject the SMALLEST set that fits; right-sizing
-(see SKILL.md) overrides this list — never bolt orchestration onto a small task.
+The quality-driving words to inject per task type. These are concise
+instructions, not decoration. Inject the smallest set that fits; right-sizing
+(see SKILL.md) overrides this list.
 
 ## implement / debug
 
-- ground: "read `<SoT>` in full first"
-- scope: "scope: `<X>` only — do not touch the rest"
-- verify: name a task-specific check; e.g. "verify `<test-cmd>` exits 0 and
-  new/changed tests fail when reverted" — omit if there is no suite, and prefer
-  a concrete check over the template when one fits better
-- adversarial: "review across the dimensions this task warrants and
-  adversarially verify each finding"
-- stop: "branch; do not commit; STOP and report"
-- depth: "reason deeply"
+- ground: "read `<SoT>` first"
+- scope: "scope: `<X>` only — leave the rest unchanged"
+- verify: name a task-specific check, e.g. "run `<test-cmd>`; add a test that
+  fails without the change" — omit if there is no suite, and prefer a concrete
+  check over the template when one fits better
+- confirm: only when the work would need an irreversible or outward-facing
+  action that the request did not ask for: "confirm before `<action>`"
+- large or risky tasks only: "independently re-check the result before
+  reporting"
 
 ## design
 
-- "ground in `<SoT>` — but if no in-repo SoT exists, state
-  assumptions and produce a self-contained plan", "generate N independent proposals from
-  different angles → adversarial judge → synthesize the winner", "reason
-  deeply", "write to `<out>`; do not implement or commit"
+- "ground in `<SoT>`; if no in-repo SoT exists, state assumptions"
+- "compare the realistic options and recommend one, with trade-offs"
+- large or high-stakes designs only: "generate N independent proposals from
+  different angles → judge them adversarially → synthesize the winner"
+- "do not implement"
+- only when the request names an output: "write to `<out>`"
 
 ## research
 
-- "fan out searches across angles", "adversarially verify each
-  load-bearing claim", "cite sources", "flag uncertain claims", "save to
-  `<out>`"
+- "cite sources", "flag uncertain claims"
+- "check each claim the conclusion rests on against a source"
+- broad questions only: "search from several angles"
+- only when the request names an output: "save to `<out>`"
 
 ## review
 
-- "review across the dimensions this task warrants",
-  "adversarially verify each finding", "report only unless asked to fix"
+- "review across the dimensions this task warrants"
+- "verify each finding before reporting it"
+- "report only unless asked to fix"
 
 ## trivial
 
