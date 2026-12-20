@@ -48,5 +48,5 @@ opponent is pinned. Runs in 3–4 minutes.
 
 - Always include the suppression zone — it is where always-on optimizers lose and
   where a careless amp edit (e.g. an over-broad clarify rule) regresses.
-- Re-run after every spec change. Run 2 here exposed a clarify rule that over-fired
+- Re-run after every spec change. An earlier run exposed a clarify rule that over-fired
   on review prompts; only the isolated re-run made it visible.
