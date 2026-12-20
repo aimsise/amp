@@ -10,7 +10,9 @@ reproduce: see `README.md` (harness: `harness.js`, test set: `testset.json`).
 Measured 2026-12-20 on the 36-prompt test set (run file
 `runs/2026-12-20-pinned-36-prompts.json`), opponent at commit `e86caab`. The
 opponent's rewrites for the 24 original prompts are reused from the previous
-run; its rewrites for the 12 new prompts are fresh.
+run; its rewrites for the 12 new prompts are fresh. amp's text was the
+one in this repository except for step 5 (when to show the `amp →` line),
+which was changed afterwards and is not part of the rewrite the judges score.
 
 ## Results
 

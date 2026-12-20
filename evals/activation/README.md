@@ -6,7 +6,8 @@ on its own whether to use amp, and does the task. It answers three questions the
 harness cannot:
 
 - Does the agent pick amp up without being told to (`invoked`)?
-- Does the user see the `amp → …` line (`shown`)?
+- Does the user see the `amp → …` line (`shown`)? The skill requires it only
+  on an explicit call; the cases here are all plain requests.
 - What does the run cost and leave behind (tokens, tests, changed files,
   branches, commits) with and without the skill?
 
@@ -71,3 +72,12 @@ default model. "before" is the skill at `9da93b8`; "after" is this change.
   confirmation the request did not call for.
 
 One or two runs per cell: read these as direction, not as rates.
+
+Because of the display result, the skill was changed after these runs: the
+`amp → …` line is required only when the user calls amp explicitly, and a
+self-applied run reports its assumptions in the final answer instead. In an
+interactive Claude Code session the enriched prompt did appear as reply text
+before the edits, without the `amp →` prefix.
+
+Explicit calls after that change, one headless run each: Codex (`$amp …`)
+showed the line; Claude Code (`/amp …`) did not.

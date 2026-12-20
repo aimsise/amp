@@ -53,9 +53,11 @@ amp has already enriched, including one handed to a sub-agent.
    question rather than invent a target. But if it points at something — "this
    function", "my PR", "the X" — assume that resolves in the live session and
    proceed; do not clarify.
-5. **Show it** in your visible reply to the user before starting the work —
-   for transparency, not as a gate — on one line:
-   `amp → <the enriched prompt>`.
+5. **Show it.** When the user invoked the skill explicitly, write
+   `amp → <the enriched prompt>` on one line in your reply before starting the
+   work — for transparency, not as a gate. When you applied the skill on your
+   own, that line is optional; instead, state any assumption you made in your
+   final report.
 6. **Run** the enriched prompt. An irreversible or outward-facing action that
    the request itself names (commit, push, deploy, send) is part of the task —
    do it. Confirm first only before such an action that the request did not
