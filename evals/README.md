@@ -36,8 +36,9 @@ items }`; `items[].judges` carries each lens's reasoning for auditing.
 To attribute a score change to an amp edit rather than judge re-noise, **pin the
 opponent**: take `items[]` from a prior run, build
 `optCache = { id: {action, rewrite, note}, ... }`, and pass it instead of `optSpec`.
-The harness reuses those rewrites and only regenerates amp + re-judges. Measured
-judge re-noise floor is ≈ ±0.2, so trust category-level moves above that.
+The harness reuses those rewrites and only regenerates amp + re-judges. Judge
+re-noise is large: with the opponent pinned, its category means moved by up to
+0.56 between two runs (0.14 overall), so trust only moves larger than that.
 
 ## Cost
 
