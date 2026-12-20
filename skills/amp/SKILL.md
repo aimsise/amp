@@ -6,12 +6,10 @@ description: >-
   adversarial verification, revert-flip test checks, and
   stop-before-irreversible — sized to the task, then run it. Use when the
   user wants the best result from a casually written prompt without
-  hand-engineering it themselves. Invoke it explicitly, followed by the raw
-  prompt (e.g. /amp add CSV export). On agents that auto-select skills by
-  description, activate ONLY when the user explicitly asks to amplify or
-  optimize a prompt — never on ordinary turns.
-disable-model-invocation: true
-argument-hint: "[raw prompt]"
+  hand-engineering it themselves. Opt-in: activate ONLY when the user
+  explicitly invokes this skill, followed by the raw prompt (e.g. /amp add
+  CSV export), or explicitly asks to amplify or optimize a prompt — never on
+  ordinary turns.
 ---
 
 # amp
@@ -20,6 +18,12 @@ Take the user's raw prompt and inject the minimal set of quality-driving words
 for its task type, then run the enriched prompt. **The words are the value —
 inject them, keep it lean, drop ceremony.** This skill is a prompt rewriter, not
 a process engine.
+
+## Opt-in
+
+Run this skill only when the user explicitly invoked it or explicitly asked to
+amplify or optimize a prompt. If it was loaded on an ordinary turn, rewrite
+nothing — handle the request as if this skill were absent.
 
 ## Steps
 
