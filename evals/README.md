@@ -15,6 +15,9 @@ regressions when amp's spec changes.
   **amplification** (implement, debug, design, research, review — where the rewrite
   should add real value).
 - `results.md` — final per-category results, verdict, and caveats.
+- `runs/` — full output of past runs (`overall`, `byCategory`, `items` with every
+  rewrite and each judge's reasoning). Take `items[]` from one of these to pin the
+  opponent.
 
 ## Run it
 
