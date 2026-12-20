@@ -79,5 +79,6 @@ self-applied run reports its assumptions in the final answer instead. In an
 interactive Claude Code session the enriched prompt did appear as reply text
 before the edits, without the `amp →` prefix.
 
-Explicit calls after that change, one headless run each: Codex (`$amp …`)
-showed the line; Claude Code (`/amp …`) did not.
+Explicit calls after that change: Codex (`$amp …`) showed the line in its one
+headless run. Claude Code (`/amp …`) shows it in some runs and not in others:
+an interactive session showed it, a headless run did not.
