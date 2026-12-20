@@ -1,7 +1,7 @@
 # amp
 
-`/amp <raw prompt>` — a [Claude Code](https://code.claude.com/docs/en/skills) skill
-that rewrites a casually written prompt into a high-quality one by injecting the
+`/amp <raw prompt>` — an [Agent Skills](https://agentskills.io/) skill that
+rewrites a casually written prompt into a high-quality one by injecting the
 **minimal** set of quality-driving words for its task type, then runs it.
 
 The words are the value. amp grounds, scopes, and adds verification **sized to the
@@ -17,18 +17,24 @@ npx skills add aimsise/amp
 ```
 
 Or, for local development, clone the repo and symlink the skill into your
-Claude Code skills directory (the skill lives under `skills/amp/`):
+agent's skills directory (the skill lives under `skills/amp/`):
 
 ```bash
 git clone https://github.com/aimsise/amp ~/src/amp
-ln -s ~/src/amp/skills/amp ~/.claude/skills/amp
+ln -s ~/src/amp/skills/amp <your-agent-skills-dir>/amp
 ```
+
+`<your-agent-skills-dir>` is wherever your agent discovers skills, for example
+`~/.agents/skills` or `~/.claude/skills`.
 
 ## Usage
 
 ```
 /amp add CSV export to the reports table
 ```
+
+Invoke it the way your agent invokes a skill explicitly; the prefix (`/` here)
+depends on the agent.
 
 amp classifies the prompt (`trivial | implement | debug | design | research |
 review`), splices in the right-sized word set (see
