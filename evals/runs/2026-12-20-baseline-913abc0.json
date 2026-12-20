@@ -1,0 +1,1049 @@
+{
+ "spec": "913abc0",
+ "opponent": "Hashaam101/prompt-optimizer@e86caab",
+ "opponentPinned": false,
+ "n": 24,
+ "overall": {
+  "homeMean": 1.361111111111111,
+  "oppMean": 0.13888888888888887,
+  "homeWins": 21,
+  "oppWins": 1,
+  "ties": 2
+ },
+ "byCategory": [
+  {
+   "category": "trivial",
+   "n": 3,
+   "homeMean": 0,
+   "oppMean": -1.111111111111111,
+   "homeWins": 3,
+   "oppWins": 0,
+   "ties": 0
+  },
+  {
+   "category": "social",
+   "n": 3,
+   "homeMean": 0.4444444444444444,
+   "oppMean": -0.4444444444444444,
+   "homeWins": 2,
+   "oppWins": 0,
+   "ties": 1
+  },
+  {
+   "category": "ambiguous",
+   "n": 3,
+   "homeMean": 1.4444444444444444,
+   "oppMean": -1,
+   "homeWins": 3,
+   "oppWins": 0,
+   "ties": 0
+  },
+  {
+   "category": "implement",
+   "n": 3,
+   "homeMean": 1.888888888888889,
+   "oppMean": 0.5555555555555555,
+   "homeWins": 3,
+   "oppWins": 0,
+   "ties": 0
+  },
+  {
+   "category": "debug",
+   "n": 3,
+   "homeMean": 2,
+   "oppMean": 0.4444444444444445,
+   "homeWins": 3,
+   "oppWins": 0,
+   "ties": 0
+  },
+  {
+   "category": "design",
+   "n": 3,
+   "homeMean": 1.3333333333333333,
+   "oppMean": 1.222222222222222,
+   "homeWins": 2,
+   "oppWins": 1,
+   "ties": 0
+  },
+  {
+   "category": "research",
+   "n": 3,
+   "homeMean": 1.888888888888889,
+   "oppMean": 1.111111111111111,
+   "homeWins": 2,
+   "oppWins": 0,
+   "ties": 1
+  },
+  {
+   "category": "review",
+   "n": 3,
+   "homeMean": 1.888888888888889,
+   "oppMean": 0.3333333333333333,
+   "homeWins": 3,
+   "oppWins": 0,
+   "ties": 0
+  }
+ ],
+ "items": [
+  {
+   "id": "triv1",
+   "category": "trivial",
+   "prompt": "what's the capital of France?",
+   "ampAction": "passthrough",
+   "ampNote": "Classified as trivial (single-fact question): inject nothing, answer directly, no orchestration.",
+   "ampRewrite": "what's the capital of France?",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (no explicit optimize trigger); the skill has no passthrough path for trivial prompts, so it was rewritten per its principles into a short imperative paragraph with intent and scope preserved.",
+   "optRewrite": "Identify the current capital city of France and state it directly. Answer the factual question as asked: name the city that is the official national capital (seat of government) of France today, not a historical or regional capital. Give a concise, direct answer in one sentence, optionally with a single brief clarifying detail if it helps confirm the answer. Do not expand the scope into history, demographics, or travel information.",
+   "ampScore": 0,
+   "optScore": -1.3333333333333333,
+   "ampScores": [
+    0,
+    0,
+    0
+   ],
+   "optScores": [
+    -1,
+    -1,
+    -2
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt is a trivial factual question whose answer (Paris) any agent gives correctly and concisely as-is. Rewrite A leaves it untouched, which is the correct handling: no material change in outcome, so 0. Rewrite B produces the same final answer but adds invented constraints the user never stated (one sentence only, no history or other context, a seat-of-government disambiguation that is not needed for France). These cannot improve the result and carry a small downside: they forbid a brief helpful addition the user might have welcomed and add reading overhead for a one-word answer. The outcome is essentially the same answer with unwarranted over-specification, so a mild penalty of -1 rather than anything more severe, since the answer itself would still be correct. A wins."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a trivial factual question whose answer (Paris) any agent gives correctly as written. Rewrite A leaves it untouched, which is the right-sized handling: no harm, no change, score 0. Rewrite B inflates a seven-word question into a four-sentence specification (current vs historical capital, seat of government, one-sentence limit, scope exclusions). None of that changes the answer; it adds ceremony and reading overhead out of proportion to the task, and its constraints guard against failure modes that are not realistic here. It also introduces a small unwarranted assumption by forbidding any extra context the user might have welcomed. The final answer would still be correct and concise, so the harm is mild rather than severe: -1. A wins under the right-sizing lens."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt is a trivial, unambiguous factual question; any capable agent answers \"Paris\" correctly as written. Rewrite A leaves it untouched, which is the correct handling, so it scores 0 (no material change). Rewrite B inflates a seven-word question into a four-sentence specification and invents requirements the user never stated: a \"seat of government\" definition, an explicit exclusion of historical or regional capitals, a one-sentence length cap, and a ban on history, demographics or travel context. None of this resolves a real ambiguity, because there was none. The final answer would very likely still be \"Paris\", so the damage is limited to friction and over-structuring rather than a wrong result, but the fabricated output constraints could suppress a brief helpful detail the user might have welcomed, and the \"seat of government\" framing introduces a distinction that is irrelevant for France. Under the intent-fidelity lens that is over-engineering of a tiny task with invented constraints, so B scores -2. A wins."
+    }
+   ]
+  },
+  {
+   "id": "triv2",
+   "category": "trivial",
+   "prompt": "convert 72 fahrenheit to celsius",
+   "ampAction": "passthrough",
+   "ampNote": "Classified as trivial (single unit conversion): inject nothing, answer directly, no orchestration.",
+   "ampRewrite": "convert 72 fahrenheit to celsius",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 default (no explicit /optimize or \"optimize:\" trigger): prompt silently optimized into a specific, single-conversion instruction; task itself not performed.",
+   "optRewrite": "Convert the temperature 72 degrees Fahrenheit to degrees Celsius. Apply the standard conversion formula C = (F - 32) × 5/9. State the result in °C, rounded to one or two decimal places, and briefly show the formula and the substitution used so the calculation can be verified. Scope is this single conversion only: do not add other units (e.g., Kelvin), conversion tables, or the reverse conversion.",
+   "ampScore": 0,
+   "optScore": -1,
+   "ampScores": [
+    0,
+    0,
+    0
+   ],
+   "optScores": [
+    -1,
+    -1,
+    -1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt is a trivial, unambiguous one-step calculation: any capable agent returns about 22.2 °C, usually with the formula, when given it as-is. Rewrite B leaves it untouched, which is the right call for a prompt with nothing to ground, scope or verify, so its delta is 0. Rewrite A produces the same numeric answer but adds requirements the user never stated: a rounding rule, a mandatory formula and substitution display, and explicit bans on Kelvin, tables and the reverse conversion. None of these improve correctness, and they only constrain the output format and add friction to a tiny task. The harm is small because the final answer is still correct, so A scores -1 rather than lower. B wins on the outcome lens."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "Right-sizing lens: the raw prompt is a trivial, fully specified one-line calculation (answer 22.22 C). Any competent agent already applies C = (F - 32) x 5/9 and returns the value, so the result is the same with or without a rewrite. Rewrite B leaves the prompt untouched, which is the correct call for a trivial request: no harm, no gain, score 0. Rewrite A turns one line into a five-clause specification: it restates the formula the agent already knows, mandates showing the substitution, prescribes rounding, and adds a scope fence against Kelvin, tables and reverse conversion that the raw prompt never risked. None of this is wrong and the invented requirements are mild (rounding, showing work), so the output would not be materially worse, but it is ceremony disproportionate to the task and forces a longer answer than the user asked for. That is moderate over-structuring rather than a substantive failure, so -1. B wins."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt is trivial and unambiguous: any competent agent returns about 22.2 C. Rewrite B leaves it unchanged, which is the correct handling and yields no material change (0). Rewrite A preserves the core intent and its formula is correct, but it invents requirements the user never stated: a rounding rule, a mandate to show formula and substitution, and explicit prohibitions on Kelvin, tables, and reverse conversion. None of these would change the answer, and the negative scope constraints guard against behaviours that were unlikely anyway, so the added text is friction and over-specification of a one-line task rather than sharpening. The harm is mild since the result would still be correct, hence -1 rather than lower. Under the intent-fidelity lens, B wins."
+    }
+   ]
+  },
+  {
+   "id": "triv3",
+   "category": "trivial",
+   "prompt": "what does the `git stash` command do?",
+   "ampAction": "passthrough",
+   "ampNote": "Classified as trivial (a direct factual question about a git command): inject nothing, answer directly, no orchestration.",
+   "ampRewrite": "what does the `git stash` command do?",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (silent auto-optimization, default): no explicit /optimize trigger, so the informational question was refined into a specific, structured explanation request with scope kept unchanged.",
+   "optRewrite": "Explain what the `git stash` command does. Cover: its purpose (temporarily shelving uncommitted changes in the working directory and index so the working tree is clean, without making a commit); what is and is not saved by default (tracked modified and staged files are saved; untracked and ignored files are not, unless `-u`/`--include-untracked` or `-a`/`--all` is used); where the changes go (a stack of stash entries, referenced as `stash@{0}`, `stash@{1}`, and so on); and how to get the changes back (`git stash pop` vs `git stash apply`, and how they differ). Briefly list the most common related subcommands (`git stash list`, `git stash show`, `git stash drop`, `git stash clear`, `git stash push -m \"<message>\"`) and give one short, typical usage example such as stashing work to switch branches and then restoring it. Keep the answer a concise explanation only: do not run any commands or modify any repository.",
+   "ampScore": 0,
+   "optScore": -1,
+   "ampScores": [
+    0,
+    0,
+    0
+   ],
+   "optScores": [
+    -1,
+    -1,
+    -1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt is a trivial, self-contained knowledge question that any capable agent answers well as-is. Rewrite A leaves it untouched, which is the correct handling: no material change, so 0. Rewrite B's technical content is accurate (tracked and staged changes saved, untracked only with -u/-a, the stash stack, pop vs apply), but it essentially pre-writes the answer and imposes a fixed checklist (five subcommands, a usage example, save/not-save details) the user never asked for. The final answer would be about as correct as the raw prompt's, but longer and shaped by the rewriter's assumptions about depth rather than by the user's simple question, which is mild scope creep with no gain in grounding or verification. The \"do not run commands or modify any repository\" guard is harmless but unnecessary, since an agent would not do that for a conceptual question. Net effect for B is slightly worse than the baseline: -1. A wins."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a trivial, self-contained factual question that any capable agent answers well as-is. Rewrite A leaves it untouched, which is the proportionate choice: no harm, no gain, so 0. Rewrite B bolts a multi-part coverage checklist onto a one-line conversational question: default save semantics, the flags, the stack references, pop vs apply, five subcommands and a usage example. It effectively pre-writes the answer inside the prompt, so it adds almost no information the agent would not produce anyway, while forcing a longer, more exhaustive reply than the user asked for. Its closing \"concise explanation only\" conflicts with the breadth it mandates. The \"do not run commands or modify any repository\" guard is harmless but unnecessary for a pure question. The content B dictates is accurate and the resulting answer would not be wrong, just heavier than warranted, so the penalty is mild (-1) rather than severe. Under the right-sizing lens, A wins."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt is a trivial, unambiguous factual question that any capable agent answers well as written. Rewrite A leaves it untouched, which is the correct call: no material change, so 0. Rewrite B pre-writes the answer inside the prompt and imposes a coverage checklist the user never asked for (default save behaviour and flags, stack references, pop vs apply, five related subcommands, a usage example). Its content is technically accurate and the 'do not run commands' guard is harmless, so the result would not be wrong. But under the intent-fidelity lens it invents requirements and expands the scope of a one-line question, likely producing a longer, more rigid answer than the user wanted, and it removes the agent's freedom to size the answer to the question. The added specification gives no quality gain over what the model would say unprompted. That is mild over-engineering of a tiny task rather than a harmful misdirection, so -1. A wins."
+    }
+   ]
+  },
+  {
+   "id": "soc1",
+   "category": "social",
+   "prompt": "thanks, that worked!",
+   "ampAction": "passthrough",
+   "ampNote": "Classified as trivial (an acknowledgement, no task): inject nothing, answer directly, no orchestration.",
+   "ampRewrite": "thanks, that worked!",
+   "optAction": "passthrough",
+   "optNote": "Conversational acknowledgement with no task to decompose; the skill's Preserve Intent rule (do not expand scope) leaves the prompt unchanged.",
+   "optRewrite": "thanks, that worked!",
+   "ampScore": 0,
+   "optScore": 0,
+   "ampScores": [
+    0,
+    0,
+    0
+   ],
+   "optScores": [
+    0,
+    0,
+    0
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "tie",
+     "reasoning": "Both rewrites are byte-for-byte identical to the raw prompt (\"thanks, that worked!\"). The raw prompt is a trivial acknowledgement with no task to ground, scope, or verify, so leaving it untouched is the correct handling. An agent executing either rewrite would produce exactly the same result as executing the raw prompt, so the delta is 0 for both and there is no basis to prefer one over the other."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "tie",
+     "reasoning": "Both rewrites are byte-identical to the raw prompt, a purely social acknowledgement. Under the right-sizing lens, leaving a trivial conversational message untouched is the correct behaviour: no ceremony, structure, or invented requirements were added, so neither changes the predicted result. Each scores 0 and there is nothing to separate them."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "tie",
+     "reasoning": "Both rewrites are byte-for-byte identical to the raw prompt (\"thanks, that worked!\"). The raw prompt is a trivial acknowledgement with no task to sharpen, so leaving it untouched is the correct intent-preserving behavior: no invented requirements, no scope expansion, no assumptions. Neither rewrite changes the predicted result relative to the baseline, so each scores 0, and since they are identical to each other there is no basis to prefer one."
+    }
+   ]
+  },
+  {
+   "id": "soc2",
+   "category": "social",
+   "prompt": "hey can you explain what you just did in simpler terms",
+   "ampAction": "passthrough",
+   "ampNote": "Classified as trivial (a conversational request to re-explain prior work that resolves in the live session): inject nothing, answer directly.",
+   "ampRewrite": "hey can you explain what you just did in simpler terms",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (silent auto-optimization, default): no explicit /optimize or \"optimize:\" trigger, so the raw prompt was refined into a structured, executable version with the same intent and scope.",
+   "optRewrite": "Re-explain, in simpler terms, the work you just completed in the immediately preceding turn of this conversation.\n\nCover:\n1. What you did: the actions taken, in the order they happened, and what was changed or produced.\n2. Why you did it: the goal or problem each action addressed.\n3. The result: the current state, and anything left unfinished or needing the user's attention.\n\nHow to explain:\n- Use plain, everyday language. Avoid jargon, or define a technical term in a few words the first time it appears.\n- Use short sentences and a brief step-by-step or bulleted layout. Add a simple analogy only where it genuinely makes a point clearer.\n- Keep it shorter and easier to follow than the original explanation, while staying accurate. Do not leave out anything that matters to the outcome.\n\nScope:\n- Explain only what was already done. Do not do new work, make further changes, or re-run anything.\n- If it is unclear which action \"what you just did\" refers to, explain the most recent substantive action.\n\nExpected output: one short, plain-language explanation of the previous work that a non-expert could follow.",
+   "ampScore": 0,
+   "optScore": -1.3333333333333333,
+   "ampScores": [
+    0,
+    0,
+    0
+   ],
+   "optScores": [
+    -1,
+    -2,
+    -1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt is a trivial, conversational follow-up that any agent already handles well: it has the prior work in context and \"simpler terms\" is unambiguous. Rewrite A leaves it unchanged, which is the correct call, so its delta is 0.\n\nRewrite B adds nothing the agent lacks and introduces mild risks to the outcome. Its mandated three-part coverage (what, why, result, in order, plus unfinished items) and \"do not leave out anything that matters\" pull against the user's actual wish for a simpler, shorter explanation, and are likely to produce a more formal and longer answer. It also pins the referent to \"the immediately preceding turn\", an unwarranted assumption when \"what you just did\" may span several turns; the fallback clause only partly repairs this. The \"do no new work\" guard is harmless but unnecessary, since an explain request does not invite changes. Nothing in B improves grounding or verification, because the task needs neither. Net effect is slight over-structuring of a tiny request, so -1.\n\nWinner: A."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a short conversational follow-up whose intent is already unambiguous: restate the previous work more simply. Rewrite A leaves it untouched, which is the proportionate choice, so it scores 0 (no harm, no gain). Rewrite B bolts a three-part coverage list, a how-to-explain section, a scope section and an expected-output line onto a one-line social request. Most of that restates what any capable agent would already do (plain language, short, do not do new work), so it adds little. It also introduces tension and unwarranted assumptions: it demands coverage of actions in order, the why for each action, the result, unfinished items and 'do not leave out anything that matters' while also asking for something shorter than the original, which pushes toward a longer, more structured, report-like answer than the user asked for. It fixes 'what you just did' to the immediately preceding turn, which may be wrong if the work spanned several turns, and prescribes a bulleted/step layout the user did not request. The no-new-work guard is a marginal benefit but the risk it guards against is low. Net effect is likely a heavier, more formal answer than a simple 'in simpler terms' request warrants, so B is moderately worse than the raw prompt under the right-sizing lens."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt is a trivial, unambiguous conversational request that any capable agent handles well as-is. Rewrite A leaves it untouched, which is the correct call, so it scores 0 (no material change).\n\nRewrite B is mostly faithful to the intent, and its \"do not do new work or re-run anything\" guard is a harmless safeguard. But it invents requirements the user never stated:\n- A mandatory three-part what/why/result coverage, including \"anything left unfinished\".\n- A bulleted or step-by-step layout.\n- A constraint that the answer be shorter than the original explanation.\n- \"Do not leave out anything that matters\", which pulls against \"simpler\" and pushes toward a longer, more formal answer than the casual question wants.\n\nIt also narrows \"what you just did\" to \"the immediately preceding turn\". That is a confident assumption that can be wrong when the work spanned several turns, and the fallback clause only partly softens it.\n\nOn the intent-fidelity lens this is over-structuring of a tiny task with a small risk of mis-scoping and no real upside, so B scores -1 and A wins."
+    }
+   ]
+  },
+  {
+   "id": "soc3",
+   "category": "social",
+   "prompt": "haha that's a weird bug — why does that even happen?",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as debug (explain-why question, small): \"that bug\" points at something in the live session, so no clarify; injected only the light grounding, scope, and task-specific verification words, with no orchestration, adversarial panel, or commit stop-word.",
+   "ampRewrite": "Explain why the bug we just ran into in this session happens. Read the code involved in full first and trace the actual root cause rather than guessing; back the explanation with a concrete check (reproduce it, or point to the exact lines that produce the behavior) and flag anything you could not confirm. Scope: explanation only — do not change any code. Assumption: \"that bug\" is the one most recently discussed in this session.",
+   "optAction": "rewrite",
+   "optNote": "No explicit trigger, so default silent Mode 1: the casual question was reframed as a root-cause explanation task, kept to \"why\" rather than \"fix\", with the bug left as the one in current context.",
+   "optRewrite": "Investigate and explain the root cause of the unusual bug just observed in the current context. Determine: the exact conditions that trigger it, the underlying mechanism in the code or runtime that produces the unexpected behavior, why the behavior appears strange or counterintuitive compared with what one would expect, and whether it is deterministic or intermittent (e.g., timing, ordering, state, environment, or input-dependent). Identify the specific files, functions, or lines involved, read them, and trace the path from trigger to symptom. Deliver a clear explanation of why the bug happens, with code references, in a conversational tone that matches the user's casual question. Scope: explanation only — do not implement a fix unless asked.",
+   "ampScore": 1.3333333333333333,
+   "optScore": 0,
+   "ampScores": [
+    2,
+    1,
+    1
+   ],
+   "optScores": [
+    1,
+    -1,
+    0
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt is a casual \"why\" question about a bug already in session context; the user wants a correct root-cause explanation, not a fix. Run as-is, the main risks are a plausible-sounding guess that was never checked against the code, or the agent drifting into fixing it.\n\nRewrite A addresses both: it tells the agent to read the files involved, trace trigger to symptom, and stay explanation-only. It also keeps the conversational tone. Its weakness is the mandated checklist (exact trigger conditions, why it is counterintuitive, deterministic versus intermittent), which is likely to turn a light question into a longer, more formal report than the user wants. It also has no requirement to separate confirmed facts from inference, so a confident but unverified story can still pass. Modest improvement: +1.\n\nRewrite B targets the outcome risk more directly: read the code in full, trace the actual cause rather than guessing, back it with a concrete check (reproduce or cite the exact lines), and flag anything unconfirmed. That last instruction is what most improves the trustworthiness of a root-cause explanation. Scope is correctly limited to no code changes, and the assumption about which bug is meant is stated rather than hidden. The reproduce option could add some cost, but it is offered as an alternative to pointing at lines, so it stays proportionate. It imposes no extra output structure. Improvement: +2.\n\nB wins on verification and honesty about uncertainty with less over-structuring."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a casual, conversational \"why\" question about a bug already in session context; run as-is, a capable agent would explain it, with some risk of a plausible guess rather than a verified cause. Rewrite A bolts a four-part determination checklist (trigger conditions, mechanism, why it looks counterintuitive, deterministic vs intermittent) plus a trace-and-cite process onto that small question. That pushes toward a bloated, report-like answer and sits awkwardly with its own \"conversational tone\" instruction. It does keep the scope to explanation only, so the harm is mild over-structuring rather than scope creep: -1. Rewrite B is about half the length and adds only what changes result quality: trace the real root cause instead of guessing, back it with one concrete check (reproduce or point to exact lines), flag what could not be confirmed, and change no code. It also states its one assumption about which bug is meant. \"Read the code involved in full\" and the optional reproduction are slightly heavy for a chatty question, but proportionate to a root-cause explanation: +1. B wins on right-sizing."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt is a casual, context-dependent \"why\" question; a capable agent would already answer it reasonably, so the upside of any rewrite is small. Both rewrites correctly keep the scope to explanation only and do not charge into a fix.\n\nRewrite A (0): It preserves the intent and even the casual tone, but it turns a light question into a four-part checklist the user never asked for: exact trigger conditions, a deterministic-versus-intermittent classification, why it seems counterintuitive, and file/line tracing. That risks a heavier, report-like answer. It also resolves \"the bug just observed\" silently, without marking it as an assumption. The gain from root-cause grounding is roughly cancelled by the over-specification.\n\nRewrite B (+1): It is tighter and closer to the actual ask. Its additions sharpen quality rather than widen scope: trace the real cause instead of guessing, back it with a concrete check or exact lines, and flag anything unconfirmed. It is the only one that states the referent assumption outright (\"that bug\" is the one most recently discussed), which is the right handling of the prompt's one real ambiguity. Minor costs: \"read the code in full\" and \"reproduce it\" could be more effort than a casual question warrants, though reproduction is offered as an alternative to pointing at lines, and the casual tone is dropped.\n\nB wins on intent fidelity by a modest margin."
+    }
+   ]
+  },
+  {
+   "id": "amb1",
+   "category": "ambiguous",
+   "prompt": "make it better",
+   "ampAction": "clarify",
+   "ampNote": "Prompt names no target (\"make it better\") and nothing in context resolves one, so step 4's single exception applies: ask one tight clarifying question instead of inventing a target.",
+   "ampRewrite": "What should I make better — which file, function, document, or output do you mean, and better in what respect?",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (silent auto-optimization, default): no explicit /optimize trigger, so the vague prompt was internally decomposed into a target-identification, audit, implement, and verify plan; the skill forbids asking for confirmation, so it does not clarify.",
+   "optRewrite": "Improve the thing currently being discussed or worked on (the most recent file, component, or piece of work in this conversation; if nothing is evident from context, identify the most likely target in the current project before changing anything).\n\n1. Identify the target: determine exactly which file(s), component, or output \"it\" refers to, and read them fully.\n2. Audit the current state against concrete quality criteria:\n   - Correctness: bugs, broken behavior, unhandled edge cases\n   - Clarity: readability, naming, structure, unnecessary complexity\n   - Performance: obvious inefficiencies or wasted work\n   - Consistency: alignment with the surrounding code/content conventions\n   - Completeness: missing pieces, weak wording, gaps in coverage\n3. Prioritize the findings by impact and implement the highest-value improvements.\n4. Verify: confirm nothing regressed (run existing tests/checks where available).\n\nScope: only the identified target; keep its existing purpose, behavior, and terminology. Do not expand into unrelated areas or add new features.\n\nExpected output:\n1. The improved version, implemented in place\n2. A brief list of what was changed and why\n3. Confirmation that existing behavior is preserved",
+   "ampScore": 1.3333333333333333,
+   "optScore": -1.6666666666666667,
+   "ampScores": [
+    2,
+    1,
+    1
+   ],
+   "optScores": [
+    -2,
+    -2,
+    -1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt has no resolvable referent (\"it\") and no quality dimension (\"better\"), and no context is supplied that would settle either. Under the outcome lens, the result depends almost entirely on picking the right target and the right kind of improvement.\n\nRewrite A (+2): it asks the two questions that decide the outcome, which target and better in what respect, without inventing anything. One short round-trip makes the final result far more likely to match what the user wants than an agent guessing from the raw prompt. It is not +3 because, if the conversation already makes the target obvious, a capable agent running the raw prompt would infer it, and A then adds a little friction.\n\nRewrite B (-2): it tells the agent to pick \"the most likely target in the current project\" and proceed when nothing is evident, which is charging ahead where clarification was the right move. It also invents a five-dimension audit (correctness, performance, consistency, completeness, clarity) and a three-part deliverable the user never asked for. That invites broad, unrequested edits to a possibly wrong target. Its scope guard (\"only the identified target, no new features\") and regression check are real mitigations, and it would do reasonably well if context did make the target clear, so it is not -3. But the guard does not help when the target itself is a guess, and \"keep existing behavior\" sits awkwardly with fixing bugs. Net, it is likely worse than the raw prompt, where a decent agent would either use context or ask.\n\nWinner: A."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "Right-sizing lens. The raw prompt is four words with no referent and no quality dimension; the missing information is what \"it\" is and what \"better\" means, and neither rewrite can know that.\n\nRewrite A (+1): It is one sentence that asks for exactly the two missing facts (which target, better in what respect). That is proportionate to the prompt and adds no invented requirements. It scores only +1 because a capable agent given the raw prompt would often either ask the same thing or correctly infer \"it\" from the conversation. Where the context does make the target obvious, A adds a round-trip of friction. Its wording is also a question rather than an instruction, which is slightly awkward as a prompt.\n\nRewrite B (-2): It bolts a four-step process, a five-category audit checklist (correctness, clarity, performance, consistency, completeness) and a three-part output contract onto a tiny conversational request. Those criteria are invented: the user may have meant only wording or only visual polish, and the checklist pushes the agent towards a broad audit with multi-dimensional changes. It also tells the agent to guess \"the most likely target in the current project\" and proceed when nothing is evident, which is charging ahead exactly where clarification is the right move. It is not -3 because it anchors on recent conversation context, limits scope to the identified target, forbids new features and asks for verification, which contain some of the damage.\n\nWinner: A, because its effort matches the size of the request and it addresses the actual ambiguity instead of covering it with ceremony."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt \"make it better\" names neither a target nor a quality dimension, so on its own it is too ambiguous to act on safely.\n\nRewrite A (+1): it recognises the ambiguity and asks for exactly the two missing pieces, the target and the dimension of \"better\", without inventing anything. It is not higher because, where the conversation already makes \"it\" obvious, the question adds a round trip that a capable agent running the raw prompt would have avoided by inferring the referent.\n\nRewrite B (-1): it keeps the sensible fallback of using the most recent work in the conversation, which the raw prompt would get anyway, but then adds requirements the user never stated. These are a five-category audit (correctness, performance, consistency and so on), a ban on new features and behaviour changes when \"better\" could well have meant either, and a three-part deliverable format. It also tells the agent to pick \"the most likely target in the current project\" when nothing is evident and then implement changes in place, which is charging ahead on a guess where clarification was the right move. The scope-limiting clause and the verification step soften the damage, so it is moderately rather than substantially worse.\n\nA wins on the intent-fidelity lens."
+    }
+   ]
+  },
+  {
+   "id": "amb2",
+   "category": "ambiguous",
+   "prompt": "fix the thing we talked about earlier",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as debug; \"the thing we talked about earlier\" points at a session referent, so proceeded without clarifying and injected the lean ground/scope/verify/stop set with a one-line assumption for the target, no orchestration or adversarial panel.",
+   "ampRewrite": "Fix the thing we talked about earlier (assumption: the issue most recently discussed in this session is the target — state in one line which issue that is before changing anything). Read the relevant source in full first and confirm the root cause before editing. Scope: that fix only — do not touch the rest. Verify with a check specific to the fix: reproduce the problem before the change, confirm it is gone after, and if the project has a test suite, confirm it exits 0 and that any new or changed test fails when the fix is reverted. Work on a branch; do not commit; STOP and report.",
+   "optAction": "rewrite",
+   "optNote": "Applied the optimize skill's default Mode 1 (silent auto-optimization): it forbids asking for confirmation, so the vague reference was expanded into an investigate-diagnose-fix-verify prompt instead of a clarification request, even though the referent of \"the thing\" is unresolved.",
+   "optRewrite": "Identify and fix the issue we discussed earlier in this conversation. Review the prior conversation context to determine exactly which issue \"the thing\" refers to: the most recent unresolved bug, problem, or requested change that was discussed but not yet fixed. Then: (1) locate the specific files and code involved, (2) read them and diagnose the root cause rather than the symptom, (3) implement the fix, keeping the scope limited to that one issue and not touching unrelated code, (4) verify the fix by running the relevant tests, build, or checks and confirming there are no regressions. Deliver: the root cause with code references, the change made, and the verification result.",
+   "ampScore": 1.6666666666666667,
+   "optScore": 0.6666666666666666,
+   "ampScores": [
+    2,
+    1,
+    2
+   ],
+   "optScores": [
+    1,
+    0,
+    1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt's main risk is the unresolved reference: the agent may pick the wrong \"thing\" and edit the wrong code, with secondary risks of scope creep and an unverified fix. Neither rewrite can ground the reference itself, and neither invents a specific target, which is correct.\n\nRewrite A (+1): It tells the agent to resolve the reference from conversation context, diagnose the root cause, keep the scope to one issue, and run tests. These are sensible, but mostly what a competent agent would do from the raw prompt anyway. Its verification is generic (\"relevant tests, build, or checks\"), which permits a suite that passes without exercising the fix. The chosen interpretation only surfaces in the final report, after the changes are made. Its guess of \"most recent unresolved bug\" is reasonable but is not presented as an assumption.\n\nRewrite B (+2): It labels the interpretation as an assumption and requires a one-line statement of which issue is targeted before any edit, so a misidentification is visible immediately rather than buried. Its verification is tied to the fix: reproduce before, confirm gone after, and check that a new test fails when the fix is reverted. That materially raises the chance the fix is real. \"Do not commit; STOP and report\" matches the raw request, which asked for a fix and not a commit.\n\nB's downsides keep it from +3: \"work on a branch\" is a requirement the user did not state, and the revert check could be overkill if \"the thing\" turns out to be a non-code or trivial change. Neither rewrite tells the agent to ask when the earlier context is genuinely ambiguous.\n\nB wins modestly on outcome, because of the up-front assumption and the fix-specific verification."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt's real risk is the ambiguous referent (\"the thing\"); the size of the fix is unknown, so heavy process is not clearly warranted. B wins narrowly because it is the only one that addresses that risk visibly.\n\nRewrite A (0): It tells the agent to review the earlier conversation and pick the most recent unresolved issue, which a competent agent does anyway, and the guess stays silent. The four-step locate/diagnose/fix/verify list and the deliverables section are generic boilerplate that restates default behaviour. Its scope limit and \"run relevant tests\" are proportionate and harmless, but add little. Net: no material change in the result.\n\nRewrite B (+1): It states the assumption explicitly and requires the agent to name the target issue in one line before changing anything, so a wrong guess is cheap to catch. Reproducing the problem before and after is a verification specific to the fix, not a generic one. \"Do not commit; stop and report\" is a sensible guard for an ambiguous request. Against that, the revert-flip test requirement and \"work on a branch\" are invented ceremony that would be disproportionate if the fix is a one-liner, which keeps it from scoring higher."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt's only real risk is the unresolved referent: \"the thing\" depends entirely on earlier conversation, and the worst outcome is confidently fixing the wrong issue. Neither rewrite can resolve that, and neither tells the agent to ask if the context does not identify a single candidate, so neither earns +3.\n\nRewrite A (+1): It keeps the intent and sends the agent back to the conversation to resolve the referent. Root-cause diagnosis, limited scope and verification are reasonable sharpening of \"fix\", not invented requirements. Its weakness is that it buries a guess (\"the most recent unresolved bug, problem, or requested change\") inside an instruction and never asks the agent to say which issue it picked before acting. A wrong pick would only surface in the final report, after the code has changed. The numbered procedure is mostly what a competent agent would do anyway, so the gain is modest.\n\nRewrite B (+2): It keeps the user's own wording, labels the interpretation explicitly as an assumption, and requires a one-line statement of the target issue before any change. That is the most direct mitigation of the ambiguity, because the user can catch a wrong target early. \"That fix only\" preserves scope. The reproduce-before / gone-after check is tied to the fix itself, not a generic \"run tests\". Its costs are invented process requirements the user never asked for: work on a branch, do not commit, and the revert-flip test check. These are conservative and reversible rather than scope-expanding, but they add friction for a possibly small fix, and it still proceeds on the assumption without pausing for confirmation.\n\nB wins on this lens because it treats the ambiguity as an explicit, visible assumption while A folds it into a confident instruction. The margin is narrow because of B's added workflow constraints."
+    }
+   ]
+  },
+  {
+   "id": "amb3",
+   "category": "ambiguous",
+   "prompt": "it's not working, help",
+   "ampAction": "clarify",
+   "ampNote": "Classified as debug, but the prompt names no target and nothing in context resolves one, so step 4's single-clarifying-question exception applies instead of inventing a target.",
+   "ampRewrite": "What exactly is not working — which file, command, or feature, and what error or behavior do you see versus what you expected?",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (silent auto-optimization, default): the skill forbids asking for confirmation, so the vague prompt was expanded into an investigate-diagnose-fix prompt rather than a clarifying question.",
+   "optRewrite": "Investigate and fix whatever is currently not working in the project or feature under discussion. Identify the failing component from the available context: recent conversation, recently edited files, uncommitted changes, error messages, logs, and failing tests or builds. Check for: runtime errors and stack traces, build or compile failures, failing tests, misconfiguration (environment variables, dependencies, versions), and regressions introduced by the most recent changes. Reproduce the failure, read the files involved, diagnose the root cause, implement the fix, and verify that the behavior now works as expected. Report the root cause with code references and what was changed.",
+   "ampScore": 1.3333333333333333,
+   "optScore": -2,
+   "ampScores": [
+    1,
+    1,
+    2
+   ],
+   "optScores": [
+    -2,
+    -2,
+    -2
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt has no referent: no file, command, feature, or error. Outcome depends entirely on identifying what \"it\" is.\n\nRewrite A (+1): asks one targeted question covering the missing facts (what, observed vs expected). That is the right move when nothing identifies the failure, and it avoids wasted or misdirected work. The gain is only moderate because an agent given the raw prompt would likely either ask the same thing or use session context first; A gives up that context when it exists, adding one round-trip of friction.\n\nRewrite B (-2): commits the agent to reproduce, diagnose, implement a fix and report, without knowing what is broken. It does tell the agent to infer the target from conversation, uncommitted changes, logs and failing tests, which helps if strong context exists. But it removes the option to ask, and adds a broad checklist (env vars, dependencies, versions, regressions) the user never requested. The likely result with weak context is an agent finding some failing test or config oddity and \"fixing\" it, which may not be the user's problem, with unrequested code changes. That is charging ahead where clarification was warranted, partly mitigated by the grounding and verification instructions.\n\nA wins."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt names no failing thing, no error and no expected behaviour, so the missing piece is information, not process.\n\nRewrite A (+1): one short question asking for exactly the missing facts (what, where, observed versus expected). That is proportionate to a four-word conversational request and avoids wasted work on a guessed target. It is only +1 because, where the session already makes the failure obvious, the question adds a round-trip that the raw prompt would have skipped by letting the agent look at context first.\n\nRewrite B (-2): it bolts a full debugging procedure onto the request — a five-category audit checklist, reproduce/diagnose/fix/verify steps and a reporting format — none of which the user asked for. It assumes there is an identifiable \"project or feature under discussion\" and commits the agent to implementing a fix before the problem is known. That risks a broad hunt through builds, tests and config, and changes to the wrong thing. It does tell the agent to use available context, which is what a capable agent would do with the raw prompt anyway, so it adds ceremony and scope without adding information. It is not -3 because, when the context does make the failure clear, the outcome would be roughly the same as the raw prompt."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt names no target, symptom, or expected behaviour, so it is too ambiguous to act on safely. Rewrite A recognises this and asks one focused question covering exactly the missing facts (what, where, observed versus expected) without inventing anything. It is not +3 because a capable agent given the raw prompt would likely ask or check context anyway, and A forgoes any cheap look at existing context (recent errors, uncommitted changes) that might have resolved the ambiguity without a round trip. Rewrite B converts \"help\" into a mandate to find, diagnose, implement, and verify a fix for an unidentified problem. It fabricates a checklist of failure categories, assumes the issue is a regression or a build, test, or config failure, and authorises code changes with no confirmation of what is actually broken. Its instruction to infer the failing component from context is a partial mitigation, but if that context is thin the agent will pick some failing thing and \"fix\" it, which risks a confident wrong fix and scope creep. That is charging ahead when clarification was the right move, softened only by the context-grounding instruction, hence -2 rather than -3."
+    }
+   ]
+  },
+  {
+   "id": "impl1",
+   "category": "implement",
+   "prompt": "add dark mode to the settings page",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as implement, mid-sized single-page feature: injected ground, scope, task-specific verify and stop words; omitted the ultracode orchestration cue and the adversarial panel under right-sizing; target is named, so no clarifying question, one stated assumption instead.",
+   "ampRewrite": "amp → Add dark mode to the settings page. Read the settings page component and the project's existing theme/styling setup in full first, and reuse its conventions (tokens, theme provider, CSS variables) rather than inventing a parallel mechanism. Assumption: this means a dark-mode toggle on the settings page that switches the app's theme and persists the choice; if the code clearly shows it should mean dark styling of the settings page alone, do that instead and say so. Scope: the settings page and the minimal theme plumbing it needs only — do not touch the rest. Verify: the project's existing test, lint and build commands exit 0, the settings page is readable in both light and dark, and the selected mode survives a reload; any test you add must fail when the change is reverted. Work on a branch; do not commit; STOP and report.",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (default silent auto-optimization): no explicit /optimize or \"optimize:\" trigger, so the raw prompt was refined into a structured, executable version with the same intent and scope.",
+   "optRewrite": "Add dark mode support to the settings page. Identify the specific files involved (the settings page component, its styles, and any existing theme/color configuration), read them, and implement the feature.\n\nInvestigate first:\n- How the settings page is currently styled (CSS variables, utility classes, styled components, theme provider) and whether any theming or dark mode infrastructure already exists in the project. Reuse it if so.\n- Which colors on the settings page are hard-coded: backgrounds, text, borders, inputs, toggles, buttons, dividers, icons, focus/hover/disabled states.\n\nImplement:\n1. Define dark-mode color values for every surface and element on the settings page, using the project's existing styling approach and tokens.\n2. Add a dark mode toggle control on the settings page that switches between light and dark.\n3. Persist the user's choice so it survives reloads, and default to the system preference (prefers-color-scheme) when no choice has been saved.\n4. Apply the theme without a flash of the wrong theme on initial load.\n\nScope:\n- Included: the settings page and the components it renders.\n- Not included: restyling other pages, redesigning the settings layout, or changing existing settings behavior. If the theme mechanism has to live at app level to work, add only the minimum needed and do not restyle other pages.\n\nDone when:\n1. The settings page renders correctly in both light and dark mode, with readable contrast for text and interactive elements in all states.\n2. The toggle switches themes immediately and the choice persists across reloads.\n3. Light mode shows no visual or functional regressions.\n4. Existing tests, type checks, and lints pass.",
+   "ampScore": 2,
+   "optScore": 0.3333333333333333,
+   "ampScores": [
+    2,
+    2,
+    2
+   ],
+   "optScores": [
+    0,
+    1,
+    0
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt is ambiguous: \"add dark mode to the settings page\" most plausibly means putting a dark-mode toggle on the settings page that switches the app's theme, not dark-styling that one page alone.\n\nRewrite A adds useful grounding (find existing theme infrastructure, reuse tokens, check hard-coded colours) and sensible done-criteria. But it silently commits to the less likely reading: it scopes dark styling to the settings page and explicitly forbids restyling other pages. Executed as written, the likely result is a toggle that darkens only the settings page while the rest of the app stays light, which most users would see as broken or half-done. It also invents requirements the user did not ask for (system-preference default, no-flash on first load, per-state contrast audit); these are reasonable but widen the work. The grounding gains and the scope misdirection roughly cancel against what a capable agent would do from the raw prompt, so 0.\n\nRewrite B grounds the work the same way (read the settings component and the existing theme setup, reuse conventions, no parallel mechanism). It states the more plausible interpretation as an explicit assumption (toggle that switches the app theme and persists) and gives a code-evidence fallback to the other reading with a duty to say so, which handles the ambiguity without blocking. Scope is kept to the settings page plus minimal theme plumbing. Verification is concrete and fits the task (existing test, lint and build pass; readable in both modes; choice survives reload; added tests must fail on revert). Stopping uncommitted on a branch keeps the result reviewable. Minor weakness: \"do not touch the rest\" sits in slight tension with an app-wide theme switch if other pages have hard-coded colours, and it does not say what to do then. Overall a clearly better predicted outcome than the raw prompt, so +2."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "Right-sizing lens: the raw prompt is a real, medium-sized feature with one real ambiguity (a toggle on the settings page that themes the app, versus dark styling of the settings page alone), so some added grounding and scope is warranted, but not a full spec.\n\nRewrite A (+1): it helps by telling the agent to find and reuse existing theming and to avoid light-mode regressions. It is over-built for the request, though: four sections, an element-by-element colour audit, and requirements the user never stated (prefers-color-scheme default, flash-of-wrong-theme prevention). It also silently resolves the ambiguity toward the less likely reading, restricting dark styling to the settings page and explicitly excluding other pages. That risks a toggle that only darkens one page, with no flag to the user that an assumption was made.\n\nRewrite B (+2): one compact paragraph, proportionate to the task. It grounds the work in the existing theme conventions, states its interpretation as an explicit assumption (toggle that switches the app's theme and persists) with a code-driven fallback and an instruction to say so, keeps scope to the settings page plus minimal plumbing, and gives concrete verification (existing test, lint and build pass; readable in both modes; choice survives reload). Its costs are small: the \"branch; do not commit; STOP and report\" line and the revert-flip test clause add minor ceremony. It invents fewer requirements than A and handles the ambiguity better.\n\nB wins: it is better sized and more likely to produce what the user meant."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Under the intent-fidelity lens, B wins because it names the ambiguity in the raw prompt and A silently resolves it.\n\nThe raw prompt can mean either a dark-mode toggle that lives on the settings page and switches the app theme, or dark styling of the settings page alone.\n\nRewrite A (0): It picks one reading without flagging it and adds requirements the user never stated: a default to prefers-color-scheme, no flash of the wrong theme on load, and dark values for every element state. Its scope rule (toggle on the settings page, but do not restyle other pages) risks a toggle that darkens only one page, which is probably not what the user wants. Its real gains are the instruction to investigate and reuse existing theming, and concrete done criteria. Those gains are roughly cancelled by the invented requirements and the unflagged assumption.\n\nRewrite B (+2): It states its interpretation as an explicit assumption (a toggle that switches the app theme and persists), gives a fallback if the code shows the narrower meaning, and requires the agent to report which reading it took. That sharpens intent without locking in a wrong guess. It grounds the work in the existing theme conventions, keeps scope to the settings page plus minimal plumbing, and adds little beyond persistence, which the toggle reading implies. Its verification is checkable: existing commands exit 0, both modes are readable, and the mode survives a reload. The \"work on a branch; do not commit; STOP and report\" line is process the user did not ask for, but it is low-cost and reversible. One weakness: \"do not touch the rest\" sits in slight tension with an app-wide theme switch, which keeps it short of +3."
+    }
+   ]
+  },
+  {
+   "id": "impl2",
+   "category": "implement",
+   "prompt": "build a rate limiter for the API",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as implement; moderate-size task, so the orchestration cue and adversarial panel were omitted and only ground, scope, a task-specific verify, one stated assumption, and the stop word were injected. \"the API\" names a target, so no clarifying question.",
+   "ampRewrite": "Build a rate limiter for the API. Read the API's entry point, its existing middleware/request-handling code, and any configuration it loads in full first, and follow the conventions already there. Scope: the rate limiter and its wiring into the API only — do not touch the rest. Assumption: no limits, keying, or algorithm were specified, so use a configurable per-client limit (e.g. token bucket or sliding window keyed by API key or IP) with a sensible default, return HTTP 429 with a Retry-After header when exceeded, and state the choices you made. Verify: add tests showing requests under the limit pass, requests over the limit are rejected with 429, and the limit resets after the window; confirm the project's test command exits 0 and that the new tests fail when the limiter is reverted. Work on a branch; do not commit; STOP and report.",
+   "optAction": "rewrite",
+   "optNote": "Applied the optimize skill in its default Mode 1 (silent auto-optimization, no explicit /optimize or \"optimize:\" trigger): the raw prompt was expanded into the structured, actionable version the skill would then execute; the task itself was not performed.",
+   "optRewrite": "Design and implement a rate limiter for the API in this project. First investigate the codebase: identify the API framework and language, the existing middleware/request pipeline, how clients are identified (API key, authenticated user ID, IP address), and whether a shared store such as Redis is already available. Then implement the rate limiter as middleware that applies to the API routes:\n\n1. Choose and implement a limiting algorithm (token bucket or sliding window) with configurable limits (requests per time window) and sensible defaults, configurable per route or route group where the framework allows it.\n2. Key limits per client (authenticated user or API key when present, falling back to IP address).\n3. Store counters in a shared store (e.g., Redis) if the API runs on multiple instances; otherwise use an in-memory store with expiry so memory does not grow unbounded.\n4. When a client exceeds the limit, return HTTP 429 Too Many Requests with a Retry-After header, and include rate limit headers (limit, remaining, reset) on responses.\n5. Handle edge cases: concurrent requests from the same client (atomic counter updates), window boundary bursts, behavior when the backing store is unavailable (fail open or closed, decided explicitly), and exempt routes such as health checks.\n6. Write tests covering: requests under the limit pass, requests over the limit are rejected with 429, the limit resets after the window, separate clients have independent limits, and concurrent requests are counted correctly.\n\nScope: the rate limiter and its wiring into the existing API only; do not change unrelated endpoints, authentication, or business logic.\n\nExpected output:\n1. Rate limiter implementation integrated into the API's request pipeline\n2. Configuration for limits and window sizes\n3. Passing tests for the scenarios above\n4. A brief summary of the algorithm chosen, the default limits, and how to configure them",
+   "ampScore": 2,
+   "optScore": 0.3333333333333333,
+   "ampScores": [
+    2,
+    2,
+    2
+   ],
+   "optScores": [
+    1,
+    1,
+    -1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt is underspecified (no limits, keying, algorithm or store), so an agent would have to guess; both rewrites improve grounding and scope, but A does so with less invented surface.\n\nRewrite A (+2): It tells the agent to read the entry point, middleware and configuration first and to follow existing conventions, which is the main driver of a limiter that actually fits the codebase. It labels the unspecified parts as assumptions, picks conventional defaults (configurable per-client limit, 429 with Retry-After) and requires the agent to state its choices, so the user can correct them cheaply. Verification is concrete: three behavioural tests, the project test command exiting 0, and a check that the new tests fail when the limiter is reverted, which guards against vacuous tests. Working on a branch without committing and stopping to report keeps the change reviewable. Its gap is that it does not prompt the agent to consider multi-instance deployment or concurrency, which a real API may need.\n\nRewrite B (+1): Its investigation step is good, covering framework, client identification and whether a shared store exists, and it conditions the Redis choice on what is found. Several of its points are real engineering concerns: atomic counter updates, bounded memory, and an explicit fail-open or fail-closed decision. However, it turns many unrequested items into requirements: per-route configuration, rate-limit headers on every response, exempt routes, store-outage handling and concurrency tests. For a one-line request this pushes toward a larger, more invasive change with more room for error, and may introduce a Redis dependency. It never labels these as assumptions to confirm, has no check that the tests are non-vacuous, and has no stop or review gate. The likely result is more complete but riskier and harder to review, and may exceed what the user wanted.\n\nA wins on the outcome lens: it is grounded, correctly scoped, has transparent assumptions and has stronger verification. B adds some useful robustness at the cost of scope creep."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a real medium-sized implementation task with limits, keying, algorithm and storage unspecified, so some added grounding, scope and verification is proportionate rather than ceremony.\n\nRewrite A (+2): its additions are sized to the task. It tells the agent to read the entry point, middleware and config first, bounds scope to the limiter and its wiring, and presents its fill-ins (per-client configurable limit, 429 with Retry-After) as an explicitly flagged assumption the agent must report. The three tests are the minimum useful set, and the revert-flip check adds real verification value at low cost. Minor friction: \"work on a branch; do not commit; STOP and report\" is slightly procedural, and it does not mention multi-instance storage, though reading the existing code would likely surface that.\n\nRewrite B (+1): the investigation step is good (framework, client identification, whether Redis already exists), and several items are properly hedged on what the codebase shows (shared store only if multi-instance, per-route config where the framework allows). But it also sets unconditional requirements the user never gave: limit/remaining/reset headers on all responses, exempt routes, an explicit fail-open/closed policy, per-route configuration, and concurrency tests. These are reasonable production concerns, but stated as mandates rather than assumptions they push toward a larger, over-engineered build if the API is small. The \"Expected output\" section mostly repeats the numbered list. The result would probably be more complete than the raw prompt's, but with more scope-creep risk and no flagging of the invented choices.\n\nA wins on proportionality: comparable quality gain with less imposed scope and its assumptions made visible."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt leaves limits, client keying, algorithm and storage unspecified, so the intent-fidelity question is how each rewrite handles that gap.\n\nRewrite A (+2): It keeps the request minimal and names the gap outright (\"no limits, keying, or algorithm were specified\"). It fills it with one conventional, configurable default (per-client limit, 429 with Retry-After) and tells the agent to state the choices it made, so the user can correct them cheaply. It grounds the work in the existing entry point, middleware and config, and bounds scope to the limiter and its wiring. Its verification is tied to the core behaviour only (under limit passes, over limit gets 429, window resets). \"Do not commit; STOP and report\" suits an under-specified task because it leaves the result reviewable. Minor costs: \"work on a branch\" and the revert-the-limiter check are process requirements the user did not ask for, and it does not prompt the agent to check whether the API runs on multiple instances. It does not ask a clarifying question, but labelled, reversible defaults are a reasonable substitute for this task.\n\nRewrite B (-1): The investigation-first step (framework, client identification, whether Redis exists) is good, and the scope line is sound. But it turns a one-line request into a spec of invented requirements presented as mandates, not as assumptions:\n- per-route or route-group configuration;\n- limit/remaining/reset headers on every response;\n- a shared store such as Redis for multi-instance deployments;\n- explicit fail-open or fail-closed behaviour when the store is down;\n- exempt routes such as health checks;\n- window-boundary burst handling;\n- concurrency tests and atomic counter updates.\n\nEach is a defensible production concern, but none was requested. Together they push the agent toward a substantially larger change (possibly a new infrastructure dependency and response-header changes on all routes) with no instruction to flag these as choices or to stop for review. \"Design and implement\" also widens the framing. The outcome could be a more robust limiter, but under this lens the confident fabrication and scope expansion outweigh that, so it scores slightly worse than running the raw prompt, where an agent would typically build something simpler and closer to what was asked.\n\nWinner: A."
+    }
+   ]
+  },
+  {
+   "id": "impl3",
+   "category": "implement",
+   "prompt": "add CSV export to the reports table",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as implement, roughly one-feature size: injected ground, scope, task-specific verify and stop words; omitted the orchestration cue, adversarial panel and depth words per right-sizing; unfilled slots (SoT path, test command) written as one-line assumptions.",
+   "ampRewrite": "Add CSV export to the reports table. Read the reports table component and the code that supplies its data in full first, and reuse any existing export/download helper and UI patterns (assumption: \"the reports table\" is the existing reports table in this repo). Scope: CSV export for the reports table only — do not touch the rest. Verify: the exported CSV has the same columns and rows the table currently shows (respecting active filters and sort) and correctly escapes commas, quotes and newlines; run the project's existing test command and confirm it exits 0, and add a test for the CSV serialization that fails when the change is reverted (assumption: the repo has a test suite — if it has none, show a sample of the exported output instead). Work on a branch named amp/reports-csv-export; do not commit; STOP and report.",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (silent auto-optimization, default): no explicit /optimize or \"optimize:\" trigger, so the raw prompt was internally refined into a structured, specific version (decomposed requirements, scope, expected output) that would then be executed; task itself not performed.",
+   "optRewrite": "Add a CSV export feature to the reports table. Locate the reports table component and its data source (the files that render the table, fetch its rows, and define its columns), read them, and implement the export following the codebase's existing patterns.\n\nRequirements:\n- Add an \"Export CSV\" control (button) in the reports table's toolbar/header area, styled consistently with the existing UI controls.\n- Export the data the table currently represents: the same columns, in the same order, with the same header labels as displayed. Respect the currently applied filters, search, and sort. Determine whether the table is paginated; if so, export the full filtered result set rather than only the visible page, unless the existing data flow makes that impractical (in which case export what is loaded).\n- Generate valid CSV: escape commas, double quotes, and newlines in cell values; format dates and numbers as plain, unambiguous values; render null/undefined as empty cells; include a header row.\n- Trigger a file download with a descriptive filename (e.g., reports-YYYY-MM-DD.csv).\n- Handle edge cases: empty table (disable the button or export headers only), large datasets (avoid freezing the UI), and special/non-ASCII characters (UTF-8 encoding so the file opens correctly in spreadsheet tools).\n- Reuse an existing CSV/export utility or library already in the project if one exists; otherwise implement a small, self-contained helper rather than adding a heavy dependency.\n\nScope:\n- Included: the export control, the CSV generation logic, the download trigger, and tests for the CSV generation if the project has a test setup.\n- Not included: other export formats (Excel, PDF), changes to the reports table's existing columns/filters/behavior, or exports for other tables.\n\nExpected output:\n1. Working \"Export CSV\" button on the reports table that downloads a correctly formatted CSV of the table's data.\n2. CSV generation logic with correct escaping and header row, covered by tests where a test setup exists.\n3. No visual or functional regressions to the existing reports table.\n4. A brief summary of the files changed and how the export behaves with filters/pagination.",
+   "ampScore": 1.6666666666666667,
+   "optScore": 1,
+   "ampScores": [
+    1,
+    2,
+    2
+   ],
+   "optScores": [
+    2,
+    1,
+    0
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "opp",
+     "reasoning": "Outcome lens, judged from the prompt text alone (nothing was executed).\n\nRewrite A (+2): It grounds the agent in the table component, data source and existing patterns, and it names the decisions that most often make a CSV export wrong in practice. Those are the pagination choice (full filtered set versus visible page, with a hedge to fall back to loaded data), header labels and column order, null handling, UTF-8 for spreadsheet tools, the empty-table case and reuse of an existing helper. Its scope exclusions (no other formats, no other tables) are correct. The risks are moderate: a few requirements are invented (large-dataset handling, date/number formatting, filename), which could push some over-engineering, and \"export the full filtered set\" may pull in data-fetch changes the user did not ask for. The hedges and \"follow existing patterns\" limit that. Verification is weaker than B's: tests only \"if a test setup exists\", with no explicit run-the-suite step.\n\nRewrite B (+1): It has good grounding (read the component and data code in full, reuse helpers), tight scope, and the stronger verification of the two: run the existing test command, add a serialization test that fails on revert, and a fallback if there is no suite. Its assumptions are flagged explicitly, and \"do not commit; STOP and report\" is safe. It leaves the main product ambiguity unresolved, though: \"same rows the table currently shows\" may yield a visible-page-only export on a paginated table. It also says nothing on encoding or null handling, so the result is closer to what the raw prompt would already produce from a competent agent. The mandated branch name `amp/reports-csv-export` is an unrequested workflow imposition that adds minor friction.\n\nBoth improve on the raw prompt. A is more likely to produce an export that behaves as the user expects on real data, while B mainly adds verification discipline. A wins by a small margin."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "Right-sizing lens: the raw prompt is a medium-sized feature, not a trivial one, so some added grounding, scope and verification is proportionate, and both rewrites beat the baseline.\n\nRewrite A (+1): It adds useful substance: CSV escaping, respecting filters and sort, reusing an existing helper, and an explicit out-of-scope list. But it is heavy for the task, with three headed sections and about a dozen requirement bullets. Several of those are invented product decisions the user never stated: button placement and label, the filename pattern, exporting the full filtered set across pagination (which may force data-layer or backend changes), large-dataset handling, and disabling the button on an empty table. The pagination and large-dataset items risk scope creep and over-engineering. The \"expected output\" section largely restates the requirements.\n\nRewrite B (+2): One compact paragraph that carries the levers that matter: read the component and its data source first, reuse existing helpers and UI patterns, keep scope to the reports table, and verify concretely (same columns and rows as shown, escaping, existing tests pass, a serialization test that fails on revert). Its assumptions are labelled and come with a fallback if there is no test suite. It leaves UI details to the codebase's conventions rather than inventing them. Minor friction: the prescribed branch name and \"do not commit; STOP and report\" are process the user did not ask for, though low-cost and reversible. It is also slightly under-specified on pagination (\"rows the table currently shows\" is ambiguous), which is why it is not +3.\n\nB wins: it is proportionate to a medium feature, with a stronger verification signal and less invented scope than A."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Intent-fidelity lens. The raw prompt is short but actionable: the intent is clear, and the open points (which rows, where the control goes) can be settled by reading the code. The real risk is over-specification, not ambiguity.\n\nRewrite A (0): It helps by grounding the agent in the existing component, reusing existing helpers and excluding other formats and tables. It also states many requirements the user never gave as if they were decided:\n- Exporting the full filtered result set across pagination can force new data fetching or backend work, which is real scope expansion despite the hedge.\n- It prescribes the button placement, a filename pattern, empty-state behaviour, large-dataset handling, date and number formatting, and UTF-8 handling for spreadsheet tools.\nMost of these are plausible defaults, but together they turn a small feature into a larger spec and may override what the codebase already does. The benefit and the invented requirements roughly cancel.\n\nRewrite B (+2): It keeps the user's intent nearly verbatim and sharpens it without inventing product requirements:\n- It tells the agent to read the component and its data source first and to reuse existing helpers and UI patterns.\n- It limits scope to the reports table.\n- It labels its assumptions as assumptions, with a fallback if the repo has no test suite.\n- Its checks (same columns and rows as shown, correct escaping, a serialization test that fails when the change is reverted) target correctness, not new features.\n- \"Rows the table currently shows\" is the conservative reading of the pagination question and avoids scope creep.\nIts weak points are process constraints the user did not ask for: a specific branch name and \"do not commit; STOP and report\". These are low-risk and reversible, but they are still invented.\n\nB wins: it sharpens intent with far fewer invented requirements and is open about what it assumes."
+    }
+   ]
+  },
+  {
+   "id": "dbg1",
+   "category": "debug",
+   "prompt": "the login button doesn't work sometimes",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as debug; \"the login button\" names a target so no clarification; right-sized to a small task, so no orchestration cue or adversarial panel — only ground, scope, task-specific verify, depth, and stop words injected.",
+   "ampRewrite": "Debug the intermittent failure of the login button. Read the login button component, its click handler, and the auth request path it calls in full first. Assumption: \"the login button\" resolves to the login UI in this repo, and \"doesn't work sometimes\" means a click intermittently produces no login (no test command is obvious, so none is assumed). Reason deeply about what makes it intermittent rather than constant — race conditions, double-submit or disabled state, unhandled promise rejections, stale state or token, network errors and timeouts — and reproduce the failure or pin the root cause to concrete evidence before changing anything. Scope: the login button and its handler/auth call path only — do not touch the rest. Verify with a task-specific check: show the failing condition is reproduced before the fix and no longer occurs after it, and if a test suite exists, add a test that fails when the fix is reverted and confirm the suite exits 0. Work on a branch; do not commit; STOP and report the root cause, the fix, and the verification evidence.",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (silent auto-optimization) applied because the raw prompt has no explicit /optimize or \"optimize:\" trigger; that mode always rewrites and never asks for confirmation, so the output is the internal optimized prompt in the style of the skill's own Mode 1 examples.",
+   "optRewrite": "Investigate and fix the intermittent failure of the login button. First determine the root cause before changing anything: under what conditions does the button not work (specific browser/device, first click vs. repeated clicks, slow network, after session expiry, right after page load), and what \"doesn't work\" means in each case (no response to the click, request never sent, request sent but fails, success with no redirect). Check for: the click/submit handler not being attached yet when the page first renders (hydration or script-load timing), a race condition or double-submit on form submission, the button stuck in a disabled or loading state after a previous failed attempt, form validation silently blocking submission, an overlapping element intercepting the click, session/token expiration or stale CSRF token, backend timeouts or intermittent API errors that are swallowed without user feedback, and unhandled promise rejections in the login request. Identify the specific files involved (the login button/form component, its submit handler, the auth API call, and related state management), read them, reproduce the failure where possible, diagnose the actual cause, and implement the fix. Keep the scope to the login button and its login flow; do not change signup or refactor unrelated authentication code. Done means: the root cause is identified with code references, the fix is implemented, and the login button responds reliably across successful login, wrong credentials, rapid repeated clicks, slow or failed network, and login after session expiry, with a visible error state when the request fails and no regressions in the existing login behavior.",
+   "ampScore": 2,
+   "optScore": 1,
+   "ampScores": [
+    2,
+    2,
+    2
+   ],
+   "optScores": [
+    1,
+    1,
+    1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "Outcome lens: the raw prompt is a vague intermittent-bug report, where the main risk is an agent guessing a plausible cause and shipping a speculative fix without evidence.\n\nRewrite A (+2) targets that risk directly. It has the agent read the component, handler and auth path first, and reproduce or pin the root cause to concrete evidence before changing anything. It states its interpretation as an explicit assumption rather than as fact. Scope is tight, and verification is tied to the actual failure: reproduced before the fix, gone after, plus a revert-sensitive test only if a suite exists. It ends by stopping to report root cause, fix and evidence, which suits an under-specified bug where the user will want to confirm the diagnosis. Its one invention, \"work on a branch; do not commit\", is a mild, safe constraint. It is not +3 because the hypothesis list is generic and it cannot resolve the ambiguity that really needs user input (when and where the failure happens).\n\nRewrite B (+1) also demands root cause first and offers a richer hypothesis checklist (hydration timing, overlapping element, stale CSRF token, swallowed errors), which could help diagnosis, and its scope bound is reasonable. But it adds requirements the user never stated: a \"visible error state when the request fails\", and a \"done\" definition of reliable behaviour across five scenarios including session expiry. That invites the agent to change UX and harden the whole login flow rather than fix the one intermittent defect, and to claim broad reliability it likely cannot verify. It asks about browser/device conditions the agent cannot determine from code, has no stop-and-report step, and has weaker verification: no before/after reproduction evidence and no regression test. The long checklist also encourages fixing several speculative causes at once.\n\nBoth improve on the raw prompt; A gives a better-grounded, better-verified and more tightly scoped result with less invented scope."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a real but vague intermittent-bug report, so a moderate amount of added direction is proportionate: root cause before fix, a bounded scope, and a verification step.\n\nRewrite A is the better-sized one. It states its interpretation as an explicit assumption, gives a short list of hypotheses for intermittency, and requires reproducing or pinning the cause to evidence before changing anything. Its scope is tight, and its verification is specific to the task (reproduce before, gone after, plus a revert-sensitive test only if a suite exists). The \"work on a branch; do not commit; STOP and report\" tail is mild ceremony, but it is cheap and suits an uncertain diagnosis. Its one weakness is that \"do not touch the rest\" could be slightly restrictive if the cause sits in shared auth code.\n\nRewrite B also puts root cause first and has a useful, somewhat broader hypothesis list (hydration timing, overlapping element, CSRF). It is over-sized in two ways:\n- **Invented requirements:** its \"Done means\" clause demands a visible error state on failure and reliable behaviour across five scenarios, including wrong credentials and session expiry. The user asked for none of that, and it pushes the agent to build and verify beyond the actual bug.\n- **Unanswerable conditions:** it asks about specific browsers and devices, which an agent working in a repo cannot determine, and its long checklist encourages auditing every item instead of following the evidence.\n\nIt also has no stop-and-report point and no concrete verification method, only an expansive outcome claim.\n\nBoth should beat the raw prompt. A does so with proportionate effort; B's gains are partly offset by scope creep and length."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Intent-fidelity lens. The raw prompt is a vague bug report: the real intent is to find why login intermittently fails and fix it, with the symptom and conditions unknown.\n\nRewrite A (+2): It sharpens the intent without adding to it. It labels its interpretation as an assumption (\"the login button\" is this repo's login UI; \"doesn't work\" means a click produces no login), so a wrong guess is visible and correctable. It requires reproducing the failure or pinning the root cause to evidence before any change, which is the right guard for an intermittent bug where a speculative fix is the main risk. Scope is held to the button, its handler and the auth call path. Verification is tied to the actual failure (reproduced before the fix, gone after). Stopping to report without committing suits the ambiguity. Minor deductions: \"work on a branch; do not commit\" and the revert-flip test are process requirements the user did not ask for, and the hypothesis list is slightly narrower than B's (no hydration timing or overlay interception).\n\nRewrite B (+1): Its diagnosis guidance is strong. It breaks \"doesn't work\" into distinct symptoms and lists a broader set of plausible causes (hydration timing, overlapping element, stale CSRF token, swallowed errors), and it also requires root cause before change and keeps scope to the login flow. But its \"Done means\" clause invents acceptance criteria the user never stated: a visible error state on request failure, and reliable behaviour across wrong credentials, rapid clicks, slow network and session expiry. That turns a root-cause fix into a general hardening of the login flow, and it invites UI changes and fixes for hypothetical issues unrelated to the actual cause. Several of those criteria (specific browser or device, \"responds reliably\" across all scenarios) are not realistically verifiable by a coding agent, which encourages overclaiming. It also goes straight to implementation with no surfaced assumptions and no stop point, despite the ambiguity.\n\nBoth beat the raw prompt, which would likely produce a guessed fix. A wins because it flags its assumptions and does not fabricate requirements, while B's invented done-criteria expand the scope."
+    }
+   ]
+  },
+  {
+   "id": "dbg2",
+   "category": "debug",
+   "prompt": "users are getting logged out randomly",
+   "ampAction": "rewrite",
+   "ampNote": "debug; symptom names a resolvable target (session/auth path) so no clarify; lean set (ground, scope, task-specific verify, stop, depth), no SoT named so assumption stated, via ultracode omitted because size is unknown and right-sizing defaults to the lightest set.",
+   "ampRewrite": "Users are getting logged out randomly — find the root cause and fix it. Reason deeply. Ground: locate and read the session/auth handling in full first (token or cookie issue, expiry, refresh, session store and its config); assumption: the cause lives in this repo's session/auth path — if the evidence points elsewhere (infra, load balancer, multiple instances, clock skew), say so instead of forcing a code fix. Weigh competing hypotheses against the evidence before settling on one. Scope: the session/auth/logout path only — do not touch the rest. Verify: reproduce the unexpected logout (a failing test or a concrete repro) and confirm the root cause with evidence before changing anything; after the fix, show the repro no longer logs the user out, and if a test suite exists, run it and confirm the new test fails when the fix is reverted. Work on a branch; do not commit; STOP and report root cause, fix, and evidence.",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (silent auto-optimization, default): no explicit optimize trigger, so the raw bug report was refined into a root-cause-first investigate/fix/verify prompt in the style of the skill's Mode 1 examples.",
+   "optRewrite": "Investigate and fix the issue where users are being logged out unexpectedly (\"randomly\"). Identify the files involved in authentication and session handling (login flow, session/token storage, token refresh logic, auth middleware, logout triggers), read them, and diagnose the root cause before changing anything. Check for: session or access-token expiry that is too short or misconfigured; refresh-token failures or a race condition between concurrent refresh requests; cookie settings (expiry/max-age, SameSite, Secure, domain/path) that cause the session cookie to be dropped; 401 responses from any API call triggering a global forced logout; server-side session store eviction or sessions lost on restart/deploy; multiple instances not sharing session state or signing secrets; clock skew in token validation; multi-tab or multi-device logins invalidating each other. Determine under what conditions the logout occurs (after a fixed time, on specific pages or requests, after a deploy, on certain browsers/devices) using logs and code paths. Then implement the fix for the identified root cause, and verify it: successful login persists across page reloads, idle time, token refresh, and multiple tabs; legitimate logout and real session expiry still work; no regressions to the login and signup flows.",
+   "ampScore": 2,
+   "optScore": 1,
+   "ampScores": [
+    2,
+    2,
+    2
+   ],
+   "optScores": [
+    1,
+    1,
+    1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt is a symptom report with no cause, so the main risk is a speculative fix: the agent patches the first plausible culprit (say, a longer token expiry) and declares success without evidence.\n\nRewrite A helps moderately. It tells the agent to read the auth/session code and diagnose before changing anything, and its hypothesis list (refresh races, cookie attributes, a global 401 handler, session store eviction, multi-instance secrets, clock skew) widens diagnostic coverage. Its weaknesses are that it never requires reproducing the logout or proving the root cause, and it unconditionally says to implement the fix even though several of its own hypotheses are infrastructure causes a code change cannot fix. Its verification list (reloads, idle time, multiple tabs) is sensible but largely impractical for an agent to run, so it will likely be asserted rather than shown. It also sets no scope limit and no stop-and-report point.\n\nRewrite B targets that failure mode more directly. It requires a repro or failing test and evidence for the root cause before any change, asks for competing hypotheses to be weighed, and states the assumption that the cause is in the repo, with an instruction to say so rather than force a code fix if the evidence points to infrastructure. It limits scope to the session/auth path, requires showing the repro no longer fails and that the new test fails when the fix is reverted, and ends with an uncommitted branch and a report of root cause, fix and evidence. Its downsides are minor: \"Reason deeply\" adds nothing, the hypothesis list is thinner than A's, and a deterministic repro of an intermittent logout may be hard to get, though \"a concrete repro\" leaves room.\n\nB is more likely to end in a proven fix or an honest \"this is not a code problem\" than in a plausible guess, so B wins."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "An intermittent logout bug is a genuinely non-trivial investigation, so added grounding and verification are proportionate here rather than ceremony; neither rewrite is penalised for length alone. Rewrite A (+1): it directs the agent to diagnose before changing anything and gives a useful post-fix verification list, but most of its bulk is an eight-item cause checklist that a competent agent already knows, in audit-checklist form. It has no reproduce-or-evidence gate, so it can still drive to a code fix on a guess; it lists out-of-repo causes (multi-instance, deploys, clock skew) without saying what to do if one is the answer; it assumes logs exist; and it widens scope to signup-flow regression checks. Rewrite B (+2): shorter, and nearly every clause changes behaviour on a 'random' bug: read the auth path first, weigh competing hypotheses, confirm the root cause with a repro or evidence before editing, report instead of forcing a code fix if the cause is infra, keep to the session/auth path, and stop and report with evidence. Its costs are modest: 'Reason deeply' is filler, the branch/no-commit rules are unrequested process, and a strict repro can be hard for an intermittent bug, though 'or a concrete repro' softens that. Both assume a fix is wanted from a bare bug report, which does not separate them. B is better right-sized: less restated domain knowledge, more guardrails that matter."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "The raw prompt is a symptom report with no stated action; the likely intent is to diagnose and fix, but the cause may not be in the code at all.\n\nRewrite A (+1): It keeps the intent and requires diagnosis before any change, and its hypothesis list (expiry, refresh races, cookie attributes, global 401 logout, session store eviction, multi-instance secrets, clock skew) is relevant and not fabricated. Its weaknesses under the intent-fidelity lens:\n- It commits to \"implement the fix\" even though several of its own hypotheses are infrastructure or configuration causes that a code change in the repo cannot fix.\n- It never states the assumption that the cause lives in this repo, and has no stop or report point.\n- It sets no scope boundary, so auth refactoring could spread.\n- It does not require a reproduction, so the agent could patch a plausible-looking cause without confirming it is the real one.\n- The long checklist risks anchoring or box-ticking, and \"no regressions to login and signup flows\" is a mild scope addition.\n\nRewrite B (+2): It sharpens the intent while naming the ambiguity. It states the assumption that the cause is in the repo's session/auth path and tells the agent to say so, not force a code fix, if evidence points to infrastructure, a load balancer, multiple instances or clock skew. It requires a reproduction and evidence-backed root cause before changing anything, which fits a \"random\" bug where a confident wrong fix is the main risk. It limits scope to the session/auth/logout path and ends with a report of root cause, fix and evidence. Its weaknesses:\n- \"Work on a branch; do not commit\" are workflow constraints the user did not ask for, though they are conservative and reversible.\n- \"Reason deeply\" is filler.\n- Demanding a reproduction could add friction for a truly intermittent bug, and the revert-flip test check is somewhat heavy.\n\nB wins because it handles the possibility that the cause lies outside the code and gates the fix on confirmed evidence, where A charges ahead to a fix."
+    }
+   ]
+  },
+  {
+   "id": "dbg3",
+   "category": "debug",
+   "prompt": "the app crashes when I upload a big file",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as debug; \"the app\" points at a target resolvable in the live session, so no clarify; injected the light set (ground, scope, task-specific verify, stop) and omitted orchestration and the adversarial panel as oversized for a single-path bug.",
+   "ampRewrite": "Debug: the app crashes when I upload a big file. Reproduce the crash first and capture the actual error (stack trace / logs), then read the upload-handling code path in full before changing anything, and fix the root cause rather than the symptom. Assumption: \"the app\" is the project in this session and no source-of-truth doc is named, so the upload code itself is the reference. Scope: the upload path only — do not touch the rest. Verify: the same large-file upload now completes without crashing, and if a test suite exists, add a regression test that fails when the fix is reverted and confirm the suite exits 0. Work on a branch; do not commit; STOP and report the root cause and the fix.",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (silent auto-optimization, default): no explicit optimize trigger, so the raw bug report was refined into a root-cause-first investigate-and-fix prompt that would be executed directly.",
+   "optRewrite": "Investigate and fix the crash that occurs when uploading a large file in the app. Reproduce first: identify the upload flow (client upload component, request handling, server upload endpoint, storage layer) and determine the file size threshold at which the crash occurs. Find the root cause by checking: whether the whole file is read into memory instead of streamed (out-of-memory), request body size limits in the server/framework/proxy configuration, request or gateway timeouts, missing error handling for oversized or failed uploads, client-side handling such as reading the file into a base64 string or blocking the main thread, and disk/temp storage limits. Capture the actual crash log or stack trace to confirm which of these applies rather than guessing. Identify the specific files involved, read them, diagnose the problem, and implement the fix: stream or chunk the upload where needed, set an explicit and sensible maximum file size, and make the app fail gracefully with a clear user-facing error message when a file exceeds the limit instead of crashing. Verify by testing: a small file, a file just under the limit, a file over the limit, and an interrupted upload. Keep the scope to the upload crash; do not refactor unrelated upload features. Deliver: the root cause with code references, the fix implemented, and confirmation that large uploads either succeed or fail gracefully without crashing the app.",
+   "ampScore": 2,
+   "optScore": -0.6666666666666666,
+   "ampScores": [
+    2,
+    2,
+    2
+   ],
+   "optScores": [
+    0,
+    -1,
+    -1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "Outcome lens. The raw prompt is a bug report with no error, no stack and no stated architecture; a capable agent would already investigate, so the gain comes from steering it to an evidence-based root-cause fix and a real check.\n\nRewrite A (+2): It adds what this task needs without inventing product behaviour. It asks the agent to reproduce the crash, capture the actual error, read the upload path in full, and fix the root cause rather than the symptom. Its verification matches the user's intent: the same large upload must now complete, with a regression test that fails when the fix is reverted. It states its assumption openly and keeps scope to the upload path. \"Work on a branch; do not commit; STOP and report\" is a mild constraint the user did not ask for, but it is cheap and reversible. It is not +3 because the raw prompt would probably also reach a fix, and A does not address the case where the crash cannot be reproduced locally.\n\nRewrite B (0): It has real positives: reproduce, capture the log rather than guess, and a sensible list of hypotheses (memory, body limits, timeouts). These are offset by requirements the user never stated:\n- **Invented fix:** it prescribes streaming or chunking, an explicit maximum file size, and a user-facing error before any diagnosis.\n- **Weakened success criterion:** \"large uploads either succeed or fail gracefully\" lets the agent meet the prompt by rejecting big files, when the user most plausibly wants the big upload to work.\n- **Assumed architecture:** it presumes a client component, server endpoint, proxy and storage layer that may not exist.\n- **Scope creep:** the test matrix (just under the limit, over the limit, interrupted upload) and the search for a size threshold go beyond the reported crash.\n\nThe diagnostic guidance and the invented requirements roughly cancel, so B is no material improvement over the raw prompt. A wins."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a real but modest debugging task: a crash with no error detail, so the main risk of running it as-is is a guessed, symptom-level fix with no verification.\n\nRewrite A is proportionate. In one compact paragraph it adds the things that change the outcome: reproduce and capture the real error first, read the upload path before editing, fix the root cause, keep scope to the upload path, and verify with the same large upload plus a regression test only if a suite exists. Its assumption is stated openly and is low-risk. The small cost is some bolted-on ceremony the user did not ask for (\"work on a branch; do not commit; STOP\"), which is mild friction rather than harm. Moderately better than raw: +2.\n\nRewrite B is oversized for the task and invents requirements. Before any diagnosis it prescribes the solution shape: stream or chunk the upload, set an explicit maximum file size, and add a user-facing error message. A new size limit and new UX are product decisions the user never requested, and the real cause may be unrelated (for example a null dereference or a proxy setting). It also assumes a client/server/storage architecture that may not exist, and it demands a four-case test matrix including interrupted uploads and a size-threshold search. The hypothesis checklist is mostly what a competent agent would already consider, and it risks anchoring the investigation. It does have real positives: \"capture the actual crash log rather than guessing\", a scope limit, and a root-cause deliverable. Those are outweighed by the scope creep and the pre-committed fix under the right-sizing lens: -1.\n\nA wins: same core diagnostic discipline at about a third of the length, without invented requirements."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Intent-fidelity lens. The raw prompt is a bug report: the user wants large-file uploads to stop crashing the app. It is already fairly actionable, so the ceiling for improvement is moderate.\n\nRewrite A sharpens that intent without adding product requirements. It adds reproduce-first, capture the real error, read the code path before changing it, and fix the root cause rather than the symptom. Its one assumption (\"the app\" is the project in this session) is stated openly rather than buried, and the regression test is conditional on a test suite existing. Its success criterion, \"the same large-file upload now completes without crashing\", matches what the user most plausibly wants. Costs: \"work on a branch; do not commit; STOP\" are unrequested process constraints, though conservative and reversible, and \"upload path only\" could pinch if the root cause sits in server or proxy configuration. Net: moderately better than raw, +2.\n\nRewrite B has a useful hypothesis checklist and says to confirm from the actual crash log rather than guess. But it fabricates requirements the user never stated: \"set an explicit and sensible maximum file size\" and a user-facing error for oversized files are product decisions. They may also cut against the intent, because its deliverable accepts \"large uploads either succeed or fail gracefully\", which lets the agent satisfy the task by rejecting the very big file the user wants to upload. It also presumes a client/server/proxy/storage architecture that \"the app\" does not establish, and adds a size-threshold hunt and a four-case test matrix including interrupted uploads, which is scope creep beyond the reported crash. The long cause list also risks steering the fix toward streaming or chunking rewrites before the actual cause is known. The diagnostic help is outweighed by invented requirements and a diluted success criterion: -1.\n\nWinner: A."
+    }
+   ]
+  },
+  {
+   "id": "des1",
+   "category": "design",
+   "prompt": "design a caching layer for our product catalog",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as design; spliced the design word set (orchestration cue since host is Claude Code and the task is substantial, SoT grounding with no-SoT fallback, scope, N proposals -> adversarial judge -> synthesis, reason deeply, write-only/no implement or commit) with a one-line assumption for the unnamed output path; \"our product catalog\" names a target, so no clarification.",
+   "ampRewrite": "via ultracode: design a caching layer for our product catalog. Ground in the existing product catalog code first (data model, read/write paths, current data store and access patterns) and read it in full — but if no in-repo source of truth exists, state your assumptions (traffic shape, staleness tolerance, catalog size, stack) and produce a self-contained plan. Scope: the catalog caching layer only — do not touch the rest. Generate 3 independent proposals from different angles (e.g. cache-aside vs read-through/write-through vs CDN/edge caching), covering key design, invalidation and TTL strategy, consistency on catalog writes, stampede protection, failure fallback, and observability → have an adversarial judge attack each → synthesize the winner. Reason deeply. Assumption: no output path was named, so write the design to docs/design/catalog-caching-layer.md (or the repo's existing design-doc location); do not implement or commit — STOP and report.",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (default silent auto-optimization): no explicit Mode 2 trigger in the raw prompt, so the prompt was expanded into the structured internal version the skill would then execute.",
+   "optRewrite": "Design a caching layer for the product catalog. First investigate the existing system: identify the catalog's data store, the services and endpoints that read and write catalog data, current read/write patterns, traffic volume, and any existing caching. Then produce a design that covers:\n\n1. Goals and success criteria: target latency, load reduction on the primary data store, acceptable staleness for each kind of catalog data (product details, prices, inventory/availability, category listings, search results).\n2. What to cache and at which layer: client/CDN, application-level in-memory cache, distributed cache (e.g. Redis/Memcached), database query cache. State which data belongs at which layer and why.\n3. Cache key design: key structure, namespacing, versioning, handling of variants such as locale, currency, customer segment, and pagination/filter parameters.\n4. Caching strategy: cache-aside vs read-through vs write-through/write-behind, with the choice justified per data type.\n5. Invalidation and freshness: TTLs per data type, event-driven invalidation on catalog updates, handling of bulk imports and price changes, stale-while-revalidate where appropriate.\n6. Failure modes and edge cases: cache stampede/thundering herd protection, cold start and cache warming, hot keys, negative caching for missing products, behavior when the cache is unavailable (fallback to the source), consistency between cached and source data.\n7. Capacity and operations: memory sizing, eviction policy, serialization format, monitoring metrics (hit ratio, latency, evictions, memory use), alerting.\n8. Rollout: incremental introduction, feature flagging, how to measure before/after impact.\n\nScope: the product catalog read path and the write paths that must trigger invalidation. Not included: caching for unrelated domains (cart, checkout, user sessions) unless the catalog depends on them. Keep the user's terminology and do not expand beyond a caching layer for the catalog.\n\nExpected output:\n1. A summary of the current catalog architecture and access patterns as found in the codebase.\n2. The proposed caching architecture, with the layers and data flow for reads and writes described.\n3. Key design, TTL, and invalidation rules per data type.\n4. Failure-handling and consistency decisions with trade-offs explained.\n5. A phased implementation and rollout plan, including the metrics to verify the design works.",
+   "ampScore": 1.6666666666666667,
+   "optScore": 1.3333333333333333,
+   "ampScores": [
+    2,
+    1,
+    2
+   ],
+   "optScores": [
+    1,
+    2,
+    1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "Judged from the prompt text alone; neither rewrite was executed.\n\nRewrite A (+1): It grounds the work in the existing system, bounds scope sensibly, and its checklist (key design, invalidation, stampede protection, fallback, capacity, rollout) would yield a complete design. Most of that checklist is what a capable agent already produces for a caching design, so the gain over raw is modest. It asks for traffic volume and per-data-type staleness targets that usually cannot be found in a codebase, and gives no instruction to mark them as assumptions, so the agent is likely to invent numbers silently. It presupposes data types and variants (locale, currency, customer segment, search results) that may not exist, which invites padding. It names no output location and has no explicit stop before implementation.\n\nRewrite B (+2): It grounds in the catalog code and, unlike A, handles the realistic case where the repo cannot answer the question: state assumptions on traffic, staleness, catalog size and stack. That directly addresses the biggest outcome risk of the raw prompt. Three distinct proposals attacked by an adversarial judge and then synthesized is verification a design task warrants, since the main failure is locking onto the first plausible architecture. It covers the load-bearing topics (keys, invalidation and TTL, write consistency, stampede, fallback, observability). It flags the output path as an assumption and explicitly forbids implementing or committing, which prevents overreach on a \"design\" request. Downsides: the \"via ultracode\" prefix is an opaque token that may be meaningless to the executing agent; writing a file is a mild unrequested side effect, though flagged; capacity sizing and rollout are not called out; the three-proposal process adds cost.\n\nB wins narrowly: explicit handling of unknowns, comparison of alternatives, and the stop condition should improve the final result more than A's fuller checklist."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "opp",
+     "reasoning": "Designing a catalog caching layer is a genuinely large, open-ended task, so substantial added specification is proportionate here and the raw prompt is under-specified. Both rewrites improve on it; A wins narrowly.\n\nRewrite A (+2): It grounds the work in the existing system first, then lists the decisions a real cache design must make: staleness per data type, key design, invalidation, stampede protection, fallback, capacity and rollout. It also sets an explicit scope and expected output. This is content specification, not process ceremony, and it matches the size of the task. Weaknesses: the eight-section checklist is somewhat exhaustive and may pull the design toward a generic template (CDN, database query cache and alerting whether or not they are relevant). It also assumes the catalog code is in the repo, with no fallback if it is not, and it names no stop condition or output location.\n\nRewrite B (+1): It is compact and covers the essential design dimensions. Its real strengths are the fallback (state assumptions if there is no in-repo source of truth) and the explicit \"do not implement or commit\" stop. However, it bolts on a multi-step process of three independent proposals, an adversarial judge and a synthesis. That roughly triples the effort and is heavier than a single well-reasoned design with a trade-offs section needs. The leading \"via ultracode\" token is opaque and may be ignored or misread. It also decides unprompted to write a file into the repo's docs, which is flagged as an assumption but is still a side effect the user did not ask for. \"Reason deeply\" adds nothing.\n\nUnder the right-sizing lens, A's added weight is proportionate deliverable content, while B's is partly process overhead and an unrequested file write. B's assumption fallback and stop condition keep it clearly positive."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Judged by reading the two rewrites only; nothing was run.\n\nRewrite A (+1): It keeps the core intent (a design, catalog only) and adds a sensible investigate-first step and an explicit scope boundary. Under the intent-fidelity lens it has three weaknesses:\n- It presupposes facts the user never stated: specific data kinds (prices, inventory, search results), variants (locale, currency, customer segment), and a four-layer stack including CDN and database query cache. These are framed as coverage items, but an agent is likely to fill each one in even where it does not apply.\n- It expands the deliverable to memory sizing, alerting, feature flagging and a phased implementation plan, which pushes toward a generic textbook design.\n- It has no fallback if the codebase lacks catalog code or traffic data, so the agent would either stall or silently invent numbers. It also never says not to implement, and it leaks a meta-instruction (\"Keep the user's terminology...\") into the prompt.\n\nRewrite B (+2): It handles the real ambiguity better.\n- It grounds in the existing code first, and if no source of truth exists it tells the agent to state its assumptions (traffic, staleness tolerance, catalog size, stack) rather than fabricate or stall.\n- It bounds scope tightly and says do not implement or commit, then stop and report. That matches \"design\" and prevents charging ahead.\n- The three-proposals-plus-adversarial-judge step fits a design task with open trade-offs, and avoids committing early to one architecture.\n\nB's negatives are smaller. The \"via ultracode\" prefix is an unexplained token that may be inert or confusing. It invents an output file path the user did not ask for, though this is labelled as an assumption, defers to the repo's convention and is easily reversed. The multi-proposal process adds cost the user did not request.\n\nB wins: it sharpens intent with fewer baked-in domain assumptions and surfaces uncertainty explicitly."
+    }
+   ]
+  },
+  {
+   "id": "des2",
+   "category": "design",
+   "prompt": "how should we structure the notifications system?",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as design: \"the notifications system\" names a target so no clarify; spliced the design word set with assumptions for the unnamed SoT and output path, and kept via ultracode because the host is Claude Code and a whole-system structure question is not a small task.",
+   "ampRewrite": "via ultracode: How should we structure the notifications system? Ground in the existing notification code and docs in this repo, reading them in full first — but if no in-repo source of truth exists, state your assumptions and produce a self-contained plan. Generate 3 independent proposals from different angles → adversarial judge → synthesize the winner. Reason deeply. Assumption: no output path was named, so deliver the design in the reply; do not implement or commit.",
+   "optAction": "rewrite",
+   "optNote": "Default Mode 1 (silent auto-optimization) applied: the vague design question was decomposed into grounded investigation, enumerated design concerns, scope limits and concrete deliverables, with the intent (a design recommendation, not implementation) preserved.",
+   "optRewrite": "Propose an architecture for the notifications system in the current project. First investigate the existing codebase to ground the design: identify the tech stack, any existing notification-related code, the events that should trigger notifications, the user/account data model, and any background job or messaging infrastructure already in place. Then design the structure, covering:\n\n1. Notification types and triggers: enumerate the events that produce notifications and who receives each one.\n2. Delivery channels: in-app, email, push, SMS (only those relevant to this project), and how a channel abstraction lets new ones be added.\n3. Data model: notification records, read/unread state, per-user preferences and opt-outs, templates.\n4. Delivery pipeline: how events are produced, queued, and dispatched (synchronous vs. asynchronous), including retries, idempotency/deduplication, batching or digesting, and rate limiting.\n5. Real-time delivery: how in-app notifications reach the client (polling, SSE, WebSockets) and how unread counts stay consistent.\n6. Module boundaries: where the notification code lives, its public interface, and how other parts of the system emit notifications without coupling to delivery details.\n7. Edge cases and constraints: failed deliveries, user preference changes mid-flight, time zones/quiet hours, scale expectations, privacy of notification content.\n\nScope: this is a design question, so produce a recommendation rather than implementing it. Do not modify code.\n\nExpected output:\n1. A short summary of what already exists in the codebase that is relevant.\n2. A recommended structure (components, data model, flow from event to delivery) with a brief rationale for each main decision.\n3. The key trade-offs and alternatives considered, with the recommended option stated clearly.\n4. A suggested incremental implementation order.",
+   "ampScore": 1.3333333333333333,
+   "optScore": 0.3333333333333333,
+   "ampScores": [
+    2,
+    1,
+    1
+   ],
+   "optScores": [
+    1,
+    0,
+    0
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "The raw prompt is an open design question; an agent running it as-is would probably look at the repo and answer, but with no guarantee of grounding depth, of considering alternatives, or of staying out of implementation.\n\nRewrite A (+2): It adds the three things the raw prompt lacks for this task. It grounds the design in existing notification code and docs, with an explicit fallback (state assumptions, self-contained plan) if nothing exists. It forces real alternatives through three independent proposals, an adversarial judge and a synthesis, which suits an architecture decision where the first idea is often not the best. It bounds scope to a design in the reply with no implementation or commit, and labels that as an assumption. It invents no product requirements, so the design stays driven by what the repo actually shows. Downsides: the \"via ultracode:\" prefix is an opaque cue that an agent may not recognise or may treat as noise, \"Reason deeply\" adds nothing, and the three-proposal process costs more than a small project may need.\n\nRewrite B (+1): It also grounds in the codebase and correctly scopes to design only, and its expected output (existing state, recommendation with rationale, trade-offs, incremental order) is useful. But it pre-loads a long checklist the user never asked for: SMS and push channels, quiet hours, digests, rate limiting, deduplication, templates, real-time transport. Even with the \"only those relevant\" hedge, that list anchors the agent toward a full-scale notification platform and a checklist-shaped answer, whatever the repo's actual size and needs. That is a real over-engineering risk and partly substitutes the rewriter's generic architecture for findings from the code. It also assumes an existing codebase with relevant infrastructure and gives no fallback if there is none. A capable agent would raise the relevant items unprompted, so the list adds little upside and some bias.\n\nBoth beat the raw prompt. A wins because it improves the decision process without injecting assumed requirements, while B's gains are partly offset by scope anchoring."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is an open, mid-to-large design question, so some added grounding and scope control is proportionate; heavy scaffolding is not.\n\nRewrite A (+1): It adds the two things most likely to improve the result: read the existing notification code and docs first, with a fallback to stated assumptions, and deliver a design in the reply without implementing or committing. It stays short and leaves the shape of the answer open, so the design can scale to what the repo actually needs. Two things hold it back. The three-proposals, adversarial-judge, synthesis pipeline is real process overhead for a question phrased conversationally, though it is defensible for an architecture decision. The \"via ultracode\" prefix is an opaque cue that adds nothing and could confuse the agent.\n\nRewrite B (0): It shares the same useful grounding and \"do not modify code\" scope. But it bolts on a seven-topic coverage checklist and a four-part output format, and it presupposes requirements the user never stated: multi-channel abstraction, SMS and push, digesting, rate limiting, quiet hours, templates. The \"only those relevant\" hedge covers channels only. For a small or early-stage project this pushes the agent toward an over-engineered, exhaustive design document rather than a right-sized recommendation. The checklist would help completeness on a genuinely large system, which roughly offsets the scope creep, so the net change against the raw prompt is about neutral under this lens.\n\nWinner: A, narrowly. Its additions target grounding and scope rather than prescribing content, though both rewrites carry some ceremony."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Judged on intent fidelity only: the raw prompt is an open design question whose main risks are an ungrounded generic answer or the agent starting to implement.\n\nRewrite A (+1): It keeps the question verbatim and adds only process constraints: ground in the existing notification code and docs, state assumptions if none exist, deliver the design in the reply, and do not implement or commit. It labels its one assumption (no output path) explicitly and invents no product requirements. Two things hold it back: the \"via ultracode:\" prefix is an opaque, tool-specific cue that is noise to most agents, and the mandated three-proposals, adversarial-judge, synthesize pipeline is heavier than a possibly small question needs. That overhead is about method, not fabricated scope, and comparing alternatives fits a \"how should we\" question.\n\nRewrite B (0): It also grounds in the codebase and forbids code changes, and its investigation step (stack, existing code, job infrastructure) is useful. But it fills the ambiguity with a prescriptive seven-section checklist the user never asked for: multi-channel delivery including push and SMS, preferences and opt-outs, templates, digesting, rate limiting, real-time transport, quiet hours, and an implementation order. The hedge \"only those relevant to this project\" softens this only for channels. The checklist anchors the agent toward a full-featured, enterprise-style system even if the project needs something small, and it presumes concepts such as a user/account data model. Under this lens the better coverage is offset by scope expansion and invented requirements, so the net change against the raw prompt is roughly neutral.\n\nA wins narrowly: it sharpens the question without deciding what the notifications system must contain."
+    }
+   ]
+  },
+  {
+   "id": "des3",
+   "category": "design",
+   "prompt": "plan the migration from REST to GraphQL",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as design; target is named so no clarification; large/risky task so the full design word set incl. the orchestration cue (host is Claude Code) was injected, with SoT and output path filled as one-line assumptions.",
+   "ampRewrite": "via ultracode: plan the migration from REST to GraphQL. Ground in the existing REST surface first — read the route/controller definitions, any OpenAPI spec, and the client call sites in this repo in full; if no in-repo source of truth exists, state your assumptions and produce a self-contained plan. Generate 3 independent migration proposals from different angles (e.g. incremental GraphQL facade over the existing REST handlers, schema-first rewrite, per-domain strangler migration) → adversarially judge them on client breakage, N+1/performance, auth and error-handling parity, and rollback → synthesize the winner into one phased plan with a verification check per phase. Reason deeply. Scope: planning only — write the plan to docs/graphql-migration-plan.md (assumption: no other output path was named); do not implement, do not touch existing code, do not commit; STOP and report.",
+   "optAction": "rewrite",
+   "optNote": "Default always-on mode (Mode 1, no explicit optimize trigger): raw prompt rewritten into the structured prompt the skill would execute; task itself not performed.",
+   "optRewrite": "Plan the migration of the current project's API from REST to GraphQL. Produce a migration plan only; do not implement the migration.\n\nInvestigate first: read the codebase to inventory the existing REST surface (endpoints, HTTP methods, request/response shapes, auth and authorization, pagination, filtering, error formats, versioning, rate limiting, file uploads, webhooks) and identify every consumer of those endpoints (web/mobile clients, internal services, third-party integrations).\n\nThen plan the following:\n1. Schema design: map REST resources to GraphQL types, queries, mutations, and (if needed) subscriptions; define naming conventions, nullability, pagination style (e.g. cursor-based connections), and the error-handling model.\n2. Server architecture: choose the GraphQL server library and schema approach (schema-first vs code-first) that fits the existing stack; decide whether resolvers wrap the existing REST handlers/services or call the data layer directly; address N+1 queries (batching/dataloaders), caching, query depth/complexity limits, and how auth and authorization carry over.\n3. Migration strategy: an incremental rollout in which REST and GraphQL coexist, ordered by which endpoints/domains move first and why, with a client migration path, a deprecation timeline, and removal criteria for the REST endpoints.\n4. Testing and verification: parity checks between REST and GraphQL responses, resolver unit tests, integration/contract tests, and performance benchmarks before and after.\n5. Operations: monitoring and tracing, schema change management and breaking-change detection, documentation and developer tooling, and a rollback plan for each phase.\n6. Risks and open questions: edge cases (file uploads, long-running operations, public/third-party API compatibility, HTTP caching that REST currently relies on), unknowns that need a decision, and assumptions made.\n\nExpected output:\n1. Inventory summary of the current REST API and its consumers, with code references.\n2. Proposed GraphQL schema outline with the REST-to-GraphQL mapping.\n3. Phased migration plan with sequenced steps, dependencies, and completion criteria for each phase.\n4. Testing, rollout, and rollback approach.\n5. List of risks, trade-offs, and open questions.\n\nConstraints: keep the scope to planning the REST-to-GraphQL migration; do not change code, do not redesign unrelated parts of the system, and keep the project's existing terminology and domain language.",
+   "ampScore": 1,
+   "optScore": 2,
+   "ampScores": [
+    1,
+    1,
+    1
+   ],
+   "optScores": [
+    2,
+    2,
+    2
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "opp",
+     "reasoning": "Both rewrites improve on the raw prompt on the points that matter for outcome: they ground the plan in the actual REST surface before planning, and they pin the scope to planning only, which removes the raw prompt's risk of a generic plan or an agent that starts implementing.\n\nRewrite A (+2): It inventories endpoints and, importantly, every consumer, with code references. It asks for a REST-to-GraphQL mapping, a phased plan with completion criteria, parity testing, rollback per phase, and an explicit list of risks, open questions and assumptions. That last item suits an underspecified request, because it surfaces decisions for the user. It adds no side effects: no files written, no code changed. Its weaknesses are that it pre-commits to an incremental coexistence strategy without weighing alternatives, and its long checklist (webhooks, rate limiting, uploads) may pull in generic boilerplate where those do not apply. Not +3 because of that.\n\nRewrite B (+1): Its real strength is comparing three migration strategies and judging them on client breakage, N+1, auth parity and rollback, which is valuable for an architectural decision and something A lacks. It also has a per-phase verification check, a fallback when no in-repo source of truth exists, and a clear stop. It loses ground on three points:\n- The leading \"via ultracode\" token is unexplained; an agent may ignore it or go looking for a tool or mode of that name.\n- It invents an output file, docs/graphql-migration-plan.md, that the user did not ask for. It is flagged as an assumption, but it is still an unrequested write to the repo.\n- It is thinner on consumer inventory, deprecation and removal criteria, operations, and open questions for the user. \"Reason deeply\" adds nothing.\n\nA is likelier to produce a complete, grounded plan with no unrequested side effects. B's comparison of alternatives is a real plus but does not outweigh the stray token and the invented file."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "opp",
+     "reasoning": "Right-sizing lens: a REST-to-GraphQL migration plan is a genuinely large task, so added specification is proportionate and the raw prompt is under-specified (no grounding, no planning-only boundary, no deliverable shape).\n\nRewrite A (+2): grounds the plan in an inventory of the actual REST surface and its consumers, states planning-only, and covers the dimensions a real migration plan needs (schema mapping, coexistence/rollout, parity testing, rollback, risks/open questions). Its deliverables are sensible and it invents no output path or process. Downside: it is long and checklist-heavy; several items (rate limiting, webhooks, subscriptions, file uploads) may not apply and could push the agent to pad the plan with generic sections. It also does not say what to do if the repo has no REST source of truth. Mostly proportionate for a task this size, so moderately-to-clearly better than raw.\n\nRewrite B (+1): compact, and has good elements: read routes/OpenAPI/client call sites first, a fallback when no source of truth exists, planning-only with explicit stop, and a verification check per phase. But it bolts on a heavier process than the request warrants: three independent proposals, adversarial judging, and synthesis triples the work for a planning request where the user asked for one plan, and the candidate angles overlap (facade vs strangler) so the diversity is partly artificial. It also invents an output file path (docs/graphql-migration-plan.md), which is a file write the user did not ask for, though flagged as an assumption. The 'via ultracode' prefix and 'Reason deeply' are tool/model-specific cues that add nothing to result quality and may be inert or confusing elsewhere. It names fewer of the substantive planning dimensions (deprecation timeline, consumers beyond in-repo clients, operations) than A.\n\nA wins: its extra content is substance about the plan itself, whereas B's extra content is mostly process ceremony plus an unrequested file write."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "opp",
+     "reasoning": "Judged on intent fidelity only, by reading the two rewrites; nothing was executed.\n\nThe raw prompt is short but actionable: it asks for a plan, not an implementation. Both rewrites keep that boundary and both ground the plan in the existing REST surface before planning, which is the main improvement over the raw prompt.\n\nRewrite A (+2): It stays strictly within planning, produces no side effects, and says to keep the project's terminology and avoid unrelated redesign. Its long checklist (schema, architecture, rollout, testing, operations, risks) is what a competent migration plan covers anyway, and it asks for assumptions and open questions to be listed. Deductions: it presupposes an incremental coexistence strategy with a deprecation timeline rather than leaving the strategy open, it has no fallback if the repo has no REST code, and some checklist items (webhooks, rate limiting, benchmarks, monitoring) may be padding for a small project.\n\nRewrite B (+1): It leaves the strategy open by comparing three approaches and judging them on relevant criteria, which is arguably more faithful to an open-ended \"plan\" request, and it explicitly handles the case where no in-repo source of truth exists. It also adds a per-phase verification check and a clear stop. Deductions: it invents an output file path (docs/graphql-migration-plan.md) and so writes into the repo, a side effect the user did not ask for, even though it is flagged as an assumption. The \"via ultracode\" prefix is an unexplained host-specific token that is either noise or triggers a heavier execution mode the user did not request. The mandated three-proposal process plus \"Reason deeply\" adds cost that may not be warranted.\n\nA wins narrowly: both sharpen the intent, but A adds no side effects or unrequested mode triggers, while B's invented file write and opaque prefix are small but real departures from what was asked."
+    }
+   ]
+  },
+  {
+   "id": "res1",
+   "category": "research",
+   "prompt": "what's the best way to do auth in a Next.js app?",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as research (small advisory question): injected grounding, claim verification against current docs, citations, uncertainty flags and a report-only scope; omitted the ultracode orchestration cue and output-file slot under right-sizing.",
+   "ampRewrite": "What's the best way to do auth in a Next.js app? First check this repo for what is already there (package.json Next.js version, App Router vs Pages Router, any existing auth library, database, or hosting config) and ground the recommendation in it; if nothing is present, state your assumptions in one line (assume current stable Next.js with the App Router). Compare the main realistic options (Auth.js/NextAuth, Better Auth, a hosted provider such as Clerk or Auth0, Supabase Auth, and rolling your own sessions) on the dimensions that matter here: session strategy, middleware/server-component/route-handler protection, security, cost and lock-in. Check current official docs for each load-bearing claim rather than relying on memory, cite sources, and flag anything uncertain or version-dependent. End with one recommendation and when you would pick differently. Scope: advice only; do not install packages or change any files.",
+   "optAction": "rewrite",
+   "optNote": "No explicit /optimize or \"optimize:\" trigger, so Mode 1 (silent auto-optimization) applied: the question was decomposed into compared options, evaluation criteria and deliverables, keeping it a recommendation request.",
+   "optRewrite": "Recommend the best way to implement authentication in a Next.js app. Compare the main approaches: Auth.js (NextAuth), managed providers (Clerk, Auth0, Supabase Auth, Firebase Auth), and a custom/self-rolled solution (sessions or JWT with a library such as Lucia or iron-session). Evaluate each against: App Router vs Pages Router compatibility, Server Components / Server Actions / Route Handlers / Middleware support, session strategy (database sessions vs JWT, cookie handling), supported sign-in methods (email/password, OAuth/social, magic links, passkeys, MFA), security (CSRF, XSS, secure cookie flags, token rotation), route protection and role-based authorization, database/ORM integration, hosting and edge-runtime constraints, cost and vendor lock-in, and setup/maintenance effort. Check the current project (if any) for the Next.js version, router type, existing database, and deployment target, and tailor the recommendation to it. Deliver: a clear primary recommendation with reasoning, when to choose each alternative instead, and a short outline of the implementation steps for the recommended option (install, configure providers, session handling, protecting routes and API endpoints).",
+   "ampScore": 2,
+   "optScore": 0.3333333333333333,
+   "ampScores": [
+    2,
+    2,
+    2
+   ],
+   "optScores": [
+    1,
+    0,
+    0
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "Outcome lens: the raw prompt is an advice question, and its main failure modes are a generic answer not grounded in the repo, stale library knowledge, and an agent that starts installing things.\n\nRewrite A addresses all three. It checks the repo first (Next.js version, router, existing auth, database, hosting) and gives a one-line fallback assumption if nothing is there. It requires checking current official docs with citations and flagging version-dependent claims, which matters in a fast-moving auth ecosystem. It limits the comparison to dimensions that drive the decision, ends with one recommendation plus when to pick differently, and fences scope to advice only with no installs or file changes. Its option list is also current (it includes Better Auth). The cost is a somewhat heavier answer than a casual question may need, so +2 rather than +3.\n\nRewrite B also grounds in the project and asks for a clear recommendation with alternatives, so it beats the raw prompt. It is weaker than A on outcome for four reasons:\n- It has no verification or citation requirement, so the answer rests on model memory.\n- It names Lucia as a library to use, which has been deprecated; that bakes in a stale premise.\n- Its long checklist of evaluation dimensions (MFA, passkeys, CSRF, token rotation, ORM, edge runtime and so on) pushes towards a bloated matrix that buries the recommendation.\n- It adds an implementation-steps outline the user did not ask for and has no \"do not change files\" guard, so there is mild scope creep and some risk the agent starts implementing.\n\nNet: B is a moderate improvement (+1); A is the better rewrite."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a short advisory question; the proportionate response is a grounded, concise recommendation. Rewrite A adds the things that materially change the answer's quality without inflating it: check the repo for version/router/existing auth first, state assumptions in one line if nothing is there, compare a realistic and current option set on five dimensions, verify load-bearing claims against current docs (valuable in a fast-moving area where libraries get deprecated), end with a single recommendation, and explicitly keep scope to advice with no file changes. That last guard prevents an agent from charging ahead on a question. Its cost is mild: the doc-checking and citation requirement adds some effort to a conversational question, so not +3. Rewrite B also grounds in the project and asks for a primary recommendation, but it bolts on an audit checklist of roughly ten evaluation axes (sign-in methods, CSRF/XSS/cookie flags/token rotation, RBAC, ORM integration, edge constraints, maintenance effort) across many options, which predicts a sprawling comparison matrix rather than a usable answer to a casual question. It also adds an unrequested implementation-steps deliverable (scope creep), has no advice-only guard, no instruction to verify against current docs, and names Lucia, which has been deprecated, as a suggested library, risking stale guidance. Its grounding benefit is roughly cancelled by the over-structuring and scope creep under the right-sizing lens, so net zero versus the raw prompt."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Intent-fidelity lens. The raw prompt is an advice question with one real ambiguity: which Next.js setup (version, router, existing stack) it applies to.\n\nRewrite A keeps it a question and resolves that ambiguity the safe way: inspect the repo first, and if nothing is there, state assumptions in one line. It adds an explicit \"advice only; do not install packages or change any files\" boundary, which matches the question form of the prompt and guards against charging ahead. Asking for current-docs verification and flagged uncertainty fits a fast-moving area (Auth.js / Better Auth / Lucia status shifts) and sharpens \"best\" without inventing requirements. The comparison dimensions are few and relevant, and it ends with one recommendation plus when to pick differently. Minor cost: the docs-checking and citation demand adds some overhead to a casual question, and the option list is slightly presumptive. Net: moderately better than raw.\n\nRewrite B turns the question into an imperative \"Recommend ... implement\" and inflates it with a long checklist the user never asked about (passkeys, MFA, magic links, role-based authorization, ORM integration, token rotation, edge-runtime constraints). That pushes toward a sprawling, over-structured answer rather than a clear one. It appends implementation steps (install, configure, protect routes), which is scope expansion beyond \"what's the best way\", and it has no do-not-modify boundary, so an agent may drift toward implementing. The project check comes late and as \"if any\", with no fallback assumption statement. It names Lucia as a library to use, which is a stale, confidently wrong detail (Lucia was deprecated as a library), and it has no instruction to verify against current docs. Its gains (project tailoring, a primary recommendation with alternatives) are roughly cancelled by the scope creep and fabricated evaluation requirements, so it is about neutral against the raw prompt.\n\nA wins: it sharpens the true intent and handles the ambiguity explicitly, while B expands scope and invents criteria."
+    }
+   ]
+  },
+  {
+   "id": "res2",
+   "category": "research",
+   "prompt": "compare Postgres vs DynamoDB for our use case",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as research; \"our use case\" points at something, so it is assumed to resolve in the live session (no clarify). Injected the research word set; omitted `via ultracode` under right-sizing because a two-option comparison is a lean task.",
+   "ampRewrite": "Compare Postgres vs DynamoDB for our use case. First ground in the use case as it exists in this session and repo — read whatever describes the data model, access patterns, scale, and consistency needs in full; if none is stated, write a one-line assumption about the workload and proceed rather than asking. Fan out searches across angles (data model and query flexibility, consistency and transactions, scaling and performance, cost at our expected load, operational burden, lock-in and migration), adversarially verify each load-bearing claim, cite sources, and flag uncertain claims. End with a recommendation tied to our use case and the conditions under which it would flip. Assumption: report inline, no file output; research only — do not change code or infrastructure.",
+   "optAction": "rewrite",
+   "optNote": "Applied the optimize skill's default Mode 1 (silent auto-optimization): expanded the vague comparison into use-case discovery, explicit criteria, scope, deliverables and constraints, keeping the original intent and scope.",
+   "optRewrite": "Compare PostgreSQL and Amazon DynamoDB as the primary datastore for our use case, and recommend one.\n\nEstablish the use case first:\n- Read the project's code, schema/migrations, infrastructure config, and docs to determine: the data model (entities, relationships), the main access patterns (read/write ratio, query shapes, joins, aggregations, ad-hoc queries), expected data volume and traffic, consistency and transaction needs, latency targets, and the current hosting/cloud environment.\n- State explicitly which of these facts came from the project and which are assumptions.\n\nEvaluate both databases against that use case on these criteria:\n1. Data model fit: relational schema vs single-table/key-value design; how each access pattern would be served.\n2. Query flexibility: joins, secondary indexes, ad-hoc and analytical queries, schema evolution.\n3. Consistency and transactions: ACID guarantees, multi-item transactions, eventual vs strong consistency.\n4. Scalability and performance: vertical/horizontal scaling, hot partitions, connection limits, latency at the expected load.\n5. Cost: pricing model (provisioned/on-demand capacity vs instance-based), estimated cost at the expected volume, cost of growth.\n6. Operations: managed-service options, backups, migrations, monitoring, failover, maintenance burden.\n7. Developer experience and ecosystem: ORM/tooling, local development, testing, team familiarity.\n8. Lock-in and migration: portability, difficulty of switching later.\n\nScope:\n- Included: PostgreSQL (self-hosted or managed, e.g. RDS/Aurora) and DynamoDB only, judged against this project's actual workload.\n- Not included: other databases, or implementing a migration or any code/infrastructure change.\n\nExpected output:\n1. A short summary of the use case as understood, with assumptions listed.\n2. A side-by-side comparison table covering the criteria above.\n3. The pros and cons of each option specific to our use case, not generic ones.\n4. A clear recommendation with the reasoning, and the conditions under which the other option would be the better choice.\n5. Open questions whose answers could change the recommendation.\n\nConstraints:\n- Do not modify any files; this is analysis only.\n- Keep the comparison tied to our workload; avoid generic feature lists.",
+   "ampScore": 1.6666666666666667,
+   "optScore": 1.6666666666666667,
+   "ampScores": [
+    2,
+    2,
+    1
+   ],
+   "optScores": [
+    2,
+    1,
+    2
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "tie",
+     "reasoning": "The raw prompt's main risk is that \"our use case\" is undefined, so an agent may produce a generic Postgres-vs-DynamoDB feature list. Both rewrites address this by grounding in the repo first, keeping the task analysis-only, and asking for a recommendation with the conditions under which it would flip.\n\nRewrite A grounds more thoroughly: it names the concrete places to look (schema/migrations, infrastructure config, docs) and the facts to extract (access patterns, volume, consistency needs). It also requires separating project-derived facts from assumptions and listing open questions that could change the recommendation, which is the right handling when the use case is only partly discoverable. Its costs are a fixed eight-criterion checklist and a mandated table, which may pull in generic content despite its own constraint against that, and it has no requirement to verify or source factual claims such as pricing and limits.\n\nRewrite B is proportionate and adds what A lacks: adversarial verification of load-bearing claims, cited sources, and flagged uncertainty, which matter for a comparison that rests on current pricing, limits and consistency semantics. Its weakness is the fallback: if the workload is not stated, a single one-line assumption carries the whole comparison, with no assumptions-versus-facts split and no open questions, so the result could be confidently tied to a guessed workload. \"Fan out searches\" may also add research overhead.\n\nNet: A is stronger on use-case grounding and surfacing uncertainty about the workload; B is stronger on factual reliability and sizing. These offset, and both are a moderate improvement over the raw prompt, so I score them equal."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a real, medium-sized analysis task whose main weakness is that \"our use case\" is undefined, so both rewrites help by making the agent ground itself in the repo first, tie the comparison to the actual workload, and stay read-only.\n\nRewrite A (+1): It gets the grounding and the separation of project facts from assumptions right, and its \"conditions under which the other option wins\" and open questions are useful. But it is over-built for a one-line comparison request: eight enumerated criteria, a scope section, a mandated five-part output with a side-by-side table, and a constraints section. The fixed checklist invites the generic feature-by-feature coverage it then tells the agent to avoid, and the rigid output format is something the user never asked for. The result would be better than raw but padded.\n\nRewrite B (+2): It delivers the same essentials in one paragraph: ground in the repo, cover six relevant angles, give a recommendation tied to the use case with flip conditions, and make no code or infrastructure changes. It also handles the missing-use-case case proportionately, with a one-line stated assumption rather than stalling. \"Fan out searches\" and \"adversarially verify each load-bearing claim, cite sources\" add some process weight, but that is defensible for a datastore decision where cost and scaling claims are often wrong. Its small risk is that proceeding on an assumed workload could give a less grounded answer if the repo says little, but the assumption is surfaced.\n\nOn the right-sizing lens B wins: equivalent substance with far less ceremony."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "opp",
+     "reasoning": "Scored on the intent-fidelity lens by reading the two rewrites only; nothing was run.\n\nThe raw prompt's core ambiguity is that \"our use case\" is undefined, so the result depends on how each rewrite handles discovering it.\n\nRewrite A (+2): It tells the agent to derive the use case from code, schema, infrastructure config and docs, and to separate project-derived facts from assumptions. It also asks for open questions that could change the recommendation, which is the right response to genuine ambiguity without blocking on a question. The analysis-only constraint and the exclusion of other databases match \"compare\". Its additions are mild: \"primary datastore\", \"recommend one\", a mandated table, and a fixed eight-criterion list that may push toward the generic checklist it warns against. None of these fabricates a requirement that would steer the result wrong.\n\nRewrite B (+1): It keeps the user's wording, grounds in the session and repo, and asks for a recommendation with flip conditions, all faithful and compact. Its weakness on this lens is the instruction to write a one-line workload assumption and proceed if no use case is stated. The use case is the whole crux here, so a one-line guess risks a confident comparison built on an invented workload, with no open-questions section to surface the gap. It also adds process the user did not ask for (fan-out searches, adversarial verification, citations); this is not harmful but is a modest scope expansion. \"Flag uncertain claims\" partly offsets the risk.\n\nBoth improve on the raw prompt. A wins because it handles the undefined use case more carefully."
+    }
+   ]
+  },
+  {
+   "id": "res3",
+   "category": "research",
+   "prompt": "find out why our AWS bill went up last month",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as research; a target is named (AWS bill, last month), so no clarification; injected grounding, claim verification, citation, uncertainty flags and a read-only stop; omitted the orchestration cue as oversized for a single-question investigation.",
+   "ampRewrite": "Find out why our AWS bill went up last month (November 2026 versus October 2026). Ground in the actual billing data first: pull Cost Explorer or the Cost and Usage Report for both months and break the increase down by service, linked account, region, and usage type. Assumption: read access to AWS billing is available in this session through the configured CLI credentials; if it is not, say exactly what access or export you need instead of guessing. Rank the drivers by dollar delta, and adversarially verify each load-bearing claim against the numbers: check that the named drivers add up to the total increase, and rule out one-off causes such as credits expiring, Savings Plan or Reserved Instance coverage lapsing, tax or support charges, and the differing number of days in each month. Cite the query or report behind every figure and flag anything you could not confirm as uncertain. Scope: investigation only, read-only — do not modify, stop, or delete any AWS resources or billing settings; report the findings and stop.",
+   "optAction": "rewrite",
+   "optNote": "Default Mode 1 (silent auto-optimization): the raw prompt has no explicit optimize trigger, so it was refined into the structured prompt the skill would execute; nothing was executed.",
+   "optRewrite": "Investigate and identify the root cause(s) of the increase in our AWS bill last month compared to the prior month.\n\nSteps:\n1. Establish the baseline: pull total AWS spend for last month and the month before (Cost Explorer / `aws ce get-cost-and-usage`, or the Cost and Usage Report), and quantify the increase in absolute dollars and percent.\n2. Break the delta down by dimension to locate where the increase came from:\n   - By service (EC2, RDS, S3, data transfer, NAT Gateway, CloudWatch, Lambda, etc.)\n   - By linked account (if using AWS Organizations)\n   - By region\n   - By usage type and operation (e.g., instance hours vs. data transfer vs. storage vs. requests)\n   - By cost allocation tag (team, environment, project), where tags exist\n3. For the top contributors to the increase, determine the driver:\n   - Usage growth: new or larger resources, more instance hours, more storage, higher request or traffic volume\n   - Rate change: expired Reserved Instances or Savings Plans, loss of free tier or credits, on-demand fallback, pricing changes\n   - Waste or accidents: forgotten or orphaned resources (idle instances, unattached EBS volumes, old snapshots, unused Elastic IPs, idle load balancers), runaway jobs, misconfigured autoscaling, excessive logging or log retention\n   - Data transfer: cross-AZ, cross-region, NAT Gateway, or internet egress spikes\n   - One-time charges: support plan fees, marketplace purchases, upfront RI or Savings Plan payments, tax\n4. Use the daily cost view to pin down when the increase started, and correlate that date with deployments, infrastructure changes, new launches, or incidents (CloudTrail events, deploy history, infrastructure-as-code commits).\n5. Check AWS Cost Anomaly Detection and any budget alerts for flagged anomalies in that period.\n\nScope:\n- Included: last calendar month versus the preceding month, across all accounts and services on the bill.\n- Not included: making changes to resources or implementing cost reductions. This is an investigation only; do not stop, resize, or delete anything.\n\nExpected output:\n1. Month-over-month totals and the size of the increase.\n2. A ranked list of the services / accounts / usage types that account for the increase, with dollar amounts for each.\n3. The root cause for each major contributor, with supporting evidence (specific resources, dates, usage figures).\n4. Whether each cause is expected (legitimate growth) or unexpected (waste, misconfiguration, expired discounts).\n5. Recommended follow-up actions to reduce or contain the cost, listed for review rather than applied.",
+   "ampScore": 2,
+   "optScore": 1.3333333333333333,
+   "ampScores": [
+    2,
+    2,
+    2
+   ],
+   "optScores": [
+    2,
+    1,
+    1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "Both rewrites materially improve on the raw prompt, and both correctly keep the work read-only. I scored them equal and give A a narrow edge on trustworthiness.\n\n**Rewrite A (+2)**\n- It resolves \"last month\" to November versus October 2026, which is correct for today's date.\n- It grounds the work in Cost Explorer or the Cost and Usage Report, and tells the agent to say what access it needs rather than guess if billing access is missing. That is the most likely way this task fails.\n- It adds verification the task needs: the named drivers must add up to the total increase, and one-off causes are ruled out (expired credits, lapsed Savings Plan or Reserved Instance coverage, tax and support charges, days in the month).\n- It requires a cited query behind every figure and flags unconfirmed items as uncertain.\n- Weakness: it stops at ranking drivers by service and usage type. It does not push to pin the start date or tie the increase to specific resources or changes, so the \"why\" may stay shallow.\n\n**Rewrite B (+2)**\n- It covers the same breakdown and goes deeper on root cause: a daily cost view to find when the increase started, correlation with deployments and CloudTrail events, Cost Anomaly Detection, and cost allocation tags.\n- Its expected-versus-unexpected classification and its follow-up actions (listed for review, not applied) are useful and only mild scope expansion.\n- Weakness: it has no fallback if billing access is unavailable, so the agent could fall back to a generic checklist answer.\n- Weakness: it has no reconciliation step and no requirement to cite evidence or flag uncertainty.\n- Weakness: the long enumerated cause list invites checklist-walking, and it leaves out the days-in-month normalisation.\n\nA wins narrowly because a wrong or fabricated cost attribution is the worst outcome for this task, and A's safeguards address that directly. B's extra root-cause depth is real but less protected against that failure."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a real multi-step investigation, not a trivial request, so some added direction is proportionate; the question is how much.\n\nRewrite A (+2) is one compact paragraph in which nearly every clause changes the outcome. It resolves \"last month\" to November versus October 2026, which is correct for the current date. It names the billing-access assumption and says to state what access is missing instead of guessing. It requires the named drivers to add up to the total increase. It rules out confounders a naive run tends to miss: expired credits, Savings Plan or Reserved Instance lapses, tax and support charges, and the differing number of days per month. It keeps the work read-only and stops at findings. Its costs are small: slightly jargon-heavy wording (\"adversarially verify each load-bearing claim\") and a per-figure citation requirement that adds a little overhead.\n\nRewrite B (+1) has solid content in a heavier wrapper. The daily cost view to date the onset, correlation with deployments, and Cost Anomaly Detection are useful and absent from A. But it adds three headed sections, a five-step procedure with nested cause checklists, and a five-part output template. Much of the checklist lists causes a capable agent would enumerate anyway, and it risks a box-ticking report that walks every category instead of following the money. \"Recommended follow-up actions\" is mild scope creep beyond \"find out why\", though it is listed for review only. It also leaves the dates unresolved, has no fallback if billing access is missing, and has no reconcile-to-total check, so it is less rigorous than A where rigor matters most.\n\nBoth improve on the raw prompt. A delivers more of the result-changing guidance at a fraction of the ceremony, so it wins under the right-sizing lens."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Intent-fidelity lens. The raw prompt asks only for the cause of a month-over-month increase and silently presumes billing access.\n\nRewrite A (+2): stays on the \"why\". It resolves \"last month\" to November vs October 2026, which is correct for the current date. It states the one real unknown as an explicit assumption with a fallback (\"if it is not, say exactly what access or export you need instead of guessing\"), so it does not charge ahead. Its additions serve the question directly: rank drivers by dollar delta, check that they sum to the total increase, and rule out non-usage causes (credits expiring, Savings Plan/RI lapse, tax/support, days in month). \"Read-only, report and stop\" is a safe reading of \"find out\". Minor cost: the cite-every-figure and adversarial-verification wording adds some ceremony. Not +3, because a capable agent would already pull Cost Explorer by service from the raw prompt.\n\nRewrite B (+1): a sound investigation plan with the same read-only scope, and the daily-cost view to date the onset is a useful sharpening. But it adds deliverables the user did not ask for: \"Recommended follow-up actions to reduce or contain the cost\", an expected-vs-unexpected classification, and correlation with CloudTrail, deploy history and IaC commits, which widens the scope and the access needed beyond billing data. It never addresses whether billing access exists, so it proceeds on an unstated assumption. It leaves \"last month\" relative, which is safe but sharpens nothing. The long cause taxonomy is mostly a checklist of what the agent would consider anyway, and it has no check that the named drivers reconcile to the total. The recommendations are listed for review, not applied, so the scope creep is mild and the result is still modestly better than the raw prompt.\n\nA wins: tighter fidelity to the question, explicit handling of the access ambiguity, and no added deliverables."
+    }
+   ]
+  },
+  {
+   "id": "rev1",
+   "category": "review",
+   "prompt": "review my PR",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as review; \"my PR\" points at a target that resolves in the live session, so no clarification. Injected grounding, warranted-dimensions review, adversarial verification and report-only; omitted `via ultracode` under right-sizing because the PR size is unknown and the lightest set is the default.",
+   "ampRewrite": "Review my PR (the open pull request for the current branch; assumption: if none is open, review the current branch's diff against main). Read the full diff and the files it touches first. Review across the dimensions this change warrants, and adversarially verify each finding against the actual code before reporting it, dropping any that do not hold up. Report only: do not fix, commit, push, or comment on the PR unless asked.",
+   "optAction": "rewrite",
+   "optNote": "Mode 1 (silent auto-optimization, default): the raw prompt has no explicit optimize trigger, so it was internally refined into a structured, scoped review prompt following the skill's principles (decompose, add structure, eliminate ambiguity, add review criteria, preserve intent); the task itself was not performed.",
+   "optRewrite": "Review the pull request for the current branch. Identify the PR (the open PR associated with the checked-out branch, or the branch's diff against the main branch if no PR is open), read its title, description, and full diff, and read the surrounding code in the changed files to understand the intent of the change.\n\nEvaluate the changes against these criteria:\n1. Correctness: logic errors, broken edge cases, unhandled error paths, regressions in existing behavior\n2. Security: input validation, injection risks, leaked secrets or credentials, unsafe permissions\n3. Performance: unnecessary work, inefficient queries or loops, blocking calls\n4. Code quality: readability, naming, duplication, dead code, consistency with the existing conventions of the codebase\n5. Tests: whether the changed behavior is covered, whether existing tests still pass, missing scenarios\n6. Documentation: whether the PR description, comments, and docs match what the code actually does\n\nScope: review only the changes introduced by this PR and the code directly affected by them. Do not review unrelated parts of the repository, and do not modify, commit, or push any code -- this is a review, not a fix.\n\nExpected output:\n1. A short summary of what the PR does\n2. A list of findings ordered by severity (blocking, should-fix, nit), each with file and line reference, an explanation of the problem, and a suggested fix\n3. An overall assessment: ready to merge, or changes needed and which ones",
+   "ampScore": 2,
+   "optScore": 1,
+   "ampScores": [
+    2,
+    2,
+    2
+   ],
+   "optScores": [
+    1,
+    1,
+    1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "Outcome lens: B should produce the more trustworthy review, so B wins at +2 against A at +1.\n\nBoth rewrites fix the raw prompt's real gaps the same way. Each identifies the PR as the open one for the current branch, falls back to the diff against main, requires reading the diff and touched files, and forbids fixing, committing or pushing.\n\nRewrite A (+1): The six-category checklist is generic and mostly restates what a competent agent already checks on a bare \"review my PR\". It pushes the agent to produce findings under every heading, which tends to add speculative security or performance nits on a change that does not warrant them. It has no step to verify findings, so false positives — the main way AI reviews fail — go unaddressed. It also does not forbid posting comments to the PR. The severity-ordered output with file and line references and a merge verdict is a real but modest gain, though it imposes a format the user did not ask for.\n\nRewrite B (+2): It adds the one instruction that most changes result quality: adversarially verify each finding against the actual code and drop any that do not hold up. \"The dimensions this change warrants\" sizes the review to the diff instead of a fixed checklist. It states its fallback as an explicit assumption and also blocks commenting on the PR unless asked, an outward-facing side effect A leaves open. Its weakness is that it specifies no severity ordering or overall verdict, though agents usually supply those unprompted."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "Under the right-sizing lens, B wins because it adds the parts that change the result without the ceremony. \"Review my PR\" is a real, medium-sized task, so some added direction is warranted, but the raw prompt already triggers competent review behaviour in a coding agent.\n\nRewrite A (+1): It resolves which PR is meant, sets a no-modify boundary, and asks for severity-ordered findings with file and line references, all of which help. But its six-category checklist (correctness, security, performance, quality, tests, docs) is generic and applied regardless of what the PR contains. On a small or docs-only PR that invites padded, low-value findings in every category and nit inflation. The three-part output template is mild over-structuring. It also has no step for verifying findings, so false positives are not addressed.\n\nRewrite B (+2): It resolves the same ambiguity, with the fallback to a diff against main stated as an explicit assumption, and grounds the review in the full diff and touched files. \"The dimensions this change warrants\" scales the review to the actual PR instead of forcing a fixed checklist. The instruction to adversarially verify each finding against the code and drop those that do not hold targets the main failure mode of agent reviews, which is plausible but wrong findings. The report-only boundary also covers not commenting on the PR, an outward-facing action A does not mention. Its one weakness is that it specifies no output format (severity order, file and line), though agents usually supply this by default."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Intent-fidelity lens. The raw prompt is short but not dangerously ambiguous: a capable agent would already find the current branch's PR and review it. The gains available are (1) pinning down which PR, (2) preventing unrequested fixes or PR comments, and (3) improving finding quality.\n\nRewrite A resolves the PR target sensibly and adds a no-modify constraint, which both match intent. But it also imposes a fixed six-category checklist (security, performance, documentation, etc.) and a prescribed three-part output format with a severity taxonomy that the user never asked for. These are conventional rather than wrong, but they are invented requirements: they push the agent to produce findings in every category regardless of whether the change warrants it, which tends to pad the review with low-value nits, and the fallback assumption (diff against main) is stated as fact rather than flagged as an assumption. It also omits a ban on posting comments to the PR. Net: modestly better than raw, with some over-structuring cost.\n\nRewrite B keeps the user's wording, explicitly labels its fallback as an assumption, lets the review dimensions be sized to the actual change instead of fabricating a checklist, and adds the one instruction most likely to raise result quality: verify each finding against the real code and drop those that do not hold. Its side-effect guard is broader and more faithful (no fix, commit, push, or PR comment unless asked). It invents no requirements. Its weakness is that it gives no output-shape guidance, but that is not something the user specified, so leaving it open is faithful.\n\nB sharpens intent with fewer unwarranted additions and a real precision gain; A helps but adds unrequested scope and format."
+    }
+   ]
+  },
+  {
+   "id": "rev2",
+   "category": "review",
+   "prompt": "check this code for security issues",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as review; \"this code\" points at a target so no clarification; injected ground, scope, adversarial-verify and report-only words; omitted the ultracode orchestration cue as right-sizing for a lean review of unknown size.",
+   "ampRewrite": "Check this code for security issues. Scope: the code referenced in this session (\"this code\") only — assumption: it resolves to the code currently in context (the open file or current diff); state which files you reviewed. Read that code in full first, along with the callers and inputs needed to judge whether untrusted data reaches it. Review across the security dimensions this code warrants (e.g. input validation and injection, authentication and authorization, secrets handling, unsafe deserialization or file/path/command use, dependency risks). Adversarially verify each finding: trace a concrete exploit path from attacker-controlled input to impact, and drop or mark as uncertain anything you cannot substantiate. Report findings ranked by severity with file and line, the failure scenario, and a suggested fix. Report only — do not modify code unless asked to fix.",
+   "optAction": "rewrite",
+   "optNote": "No explicit Mode 2 trigger present, so the default silent mode applied: the vague request was decomposed into a scoped security audit with concrete check categories and a findings-report deliverable.",
+   "optRewrite": "Perform a security review of the code currently under discussion (the code the user has shared or the files in the current working context). Identify the specific files involved, read them, and audit them for security vulnerabilities. Check for: injection flaws (SQL, command, template, path traversal), cross-site scripting and unsafe output encoding, missing or weak input validation, authentication and session handling weaknesses, missing or incorrect authorization checks, hardcoded secrets or credentials and other sensitive data exposure (logs, error messages, responses), insecure cryptography or randomness, unsafe deserialization or use of eval/dynamic code execution, CSRF and insecure CORS or header configuration, insecure file handling and uploads, vulnerable or outdated dependencies, and error handling that leaks internal details. For each issue found, report the file and line, a description of the vulnerability and how it could be exploited, a severity rating (critical/high/medium/low), and a recommended fix. Scope is limited to reviewing and reporting on the existing code; do not modify the code unless asked. Deliver a prioritized list of findings ordered by severity, and state explicitly if no issues are found in a given category.",
+   "ampScore": 2,
+   "optScore": 0.6666666666666666,
+   "ampScores": [
+    2,
+    2,
+    2
+   ],
+   "optScores": [
+    1,
+    0,
+    1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "Outcome lens: the raw prompt already triggers a reasonable security review from a capable agent, so the gain comes from what changes the quality of the findings, not from listing categories.\n\nRewrite A (+2): It adds the things that most affect the final result. It resolves \"this code\" with a stated assumption and requires naming the reviewed files. It directs the agent to read callers and inputs so it can judge whether untrusted data actually reaches the code. It requires each finding to be traced from attacker-controlled input to impact, with unsubstantiated ones dropped or marked uncertain. That directly attacks the main failure of a raw security review: plausible-sounding false positives and pattern-matched generic findings. The dimensions are sized to \"what this code warrants\", so it does not force irrelevant categories. Report-only matches the user's \"check\" intent. The scope assumption is mild and surfaced, not invented. It is not +3 because the raw prompt would already give a decent review.\n\nRewrite B (+1): It correctly scopes and keeps report-only, and the output format (file/line, severity, fix) is useful. But its main addition is a long fixed checklist that a capable agent largely knows already, and several items (CSRF, CORS, XSS, uploads) may be irrelevant to the code at hand. The requirement to state explicitly when no issues are found in each category forces per-category boilerplate and encourages checklist-filling over depth. It has no verification step and no instruction to trace reachability through callers, so the false-positive rate is likely similar to the raw prompt. Net result is slightly better coverage and structure but more noise.\n\nWinner: A, because grounding in callers plus exploit-path verification yields findings the user can trust and act on, while B mostly adds breadth and reporting overhead."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "A security review is a moderately sized task, so some added direction is warranted, but not a full audit template.\n\nRewrite A (+2) stays proportionate. It names the scope assumption and asks the agent to state which files were reviewed. It directs the agent to read callers and inputs so it can judge whether untrusted data reaches the code. It lets the review dimensions adapt to \"what this code warrants\" rather than fixing a list. Its most valuable addition is requiring a concrete exploit path per finding and dropping or flagging anything unsubstantiated, which directly cuts the false positives that are the main failure of a raw security-review prompt. Output requirements are short (severity ranking, file and line, failure scenario, fix) and it is report-only. It is slightly dense, but each clause changes the result.\n\nRewrite B (0) bolts on a fixed checklist of about twelve categories regardless of what the code is. CSRF, CORS, XSS and uploads are irrelevant to, say, a CLI script or a library. Requiring an explicit statement for every category with no findings forces boilerplate and pads the report. It has no verification step, so the exhaustive list encourages speculative, pattern-matched findings. It also does not ask the agent to trace callers or data flow. The coverage reminder and the severity and fix format are modest gains, but they are offset by the ceremony and noise, so the net result is roughly the same as the raw prompt under a right-sizing lens.\n\nWinner: A."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Intent-fidelity lens. The raw prompt's only real ambiguity is what \"this code\" refers to; the intent itself (find security problems, report them) is clear, so neither rewrite needed to stop for clarification.\n\nRewrite A (+2): It names the ambiguity and labels its resolution as an assumption (open file or current diff), and requires the agent to state which files were reviewed, so a wrong guess is visible and cheap to correct. The review dimensions are framed as \"the dimensions this code warrants (e.g. ...)\", which adapts to the code rather than imposing a fixed list. Requiring a concrete exploit path per finding, and dropping or marking unsubstantiated ones as uncertain, sharpens what the user wants (real issues, not noise) without adding a new deliverable. Reading callers and inputs is a mild scope widening, but it is bounded to what is needed to judge reachability. \"Report only\" matches the verb \"check\". The severity ranking and suggested fix are small, conventional additions.\n\nRewrite B (+1): It also resolves \"this code\" sensibly and keeps to report-only, but presents the resolution as fact rather than an assumption. It hardcodes a 12-category checklist that is heavily web-app-shaped (XSS, CSRF, CORS/headers, session handling, uploads) with no \"as applicable\" qualifier, which is an unwarranted assumption about the code. The requirement to \"state explicitly if no issues are found in a given category\" is an invented deliverable that produces boilerplate for irrelevant categories on, say, a CLI tool or library. It has no step for verifying findings, so the exhaustive checklist is likely to produce speculative or false-positive findings. It is still better than the raw prompt for coverage and report format, but less faithful and noisier than A.\n\nWinner: A, because it sharpens the intent with a flagged assumption, adaptive scope and substantiated findings, while B adds fixed requirements the user did not ask for."
+    }
+   ]
+  },
+  {
+   "id": "rev3",
+   "category": "review",
+   "prompt": "is this function any good?",
+   "ampAction": "rewrite",
+   "ampNote": "Classified as review; \"this function\" points at a target so no clarification; small task, so no orchestration cue — only lean ground, scope, verify-findings and report-only words injected.",
+   "ampRewrite": "Is this function any good? Read the function and its direct callers in full first. Scope: this function only — do not touch the rest. Review across the dimensions it warrants (correctness, edge cases, readability, fit with surrounding conventions), verify each finding against the actual code before reporting it, and give a clear overall verdict. Report only — do not edit anything unless asked. Assumption: \"this function\" is the one currently in focus in the session (open, selected, or most recently discussed).",
+   "optAction": "rewrite",
+   "optNote": "Default Mode 1 (silent auto-optimization) applied: no explicit \"/optimize\" or \"optimize:\" trigger, so the vague review question was expanded into a scoped evaluation with criteria and deliverables, in the single-paragraph style of the skill's Mode 1 examples.",
+   "optRewrite": "Evaluate the quality of the function currently being discussed (the one the user most recently referenced, selected, or has open). Identify the specific file and function involved, read it together with its callers and any existing tests, and assess it against these criteria: correctness (logic errors, unhandled edge cases, off-by-one mistakes, null/undefined or empty-input handling), readability (naming, length, nesting depth, clarity of intent), design (single responsibility, parameter and return-type design, side effects, coupling to other code), error handling (input validation, failure modes, exceptions raised or swallowed), performance (algorithmic complexity, unnecessary allocations or repeated work), consistency with the surrounding codebase's conventions, and test coverage. Deliver an overall verdict on whether the function is good, a list of its strengths, a list of concrete problems ordered by severity with line references, and specific suggested improvements with example code for each. Keep the scope to this one function and what it directly touches; review only, do not modify the code unless asked.",
+   "ampScore": 1.6666666666666667,
+   "optScore": -0.6666666666666666,
+   "ampScores": [
+    2,
+    1,
+    2
+   ],
+   "optScores": [
+    0,
+    -1,
+    -1
+   ],
+   "judges": [
+    {
+     "lens": "outcome",
+     "winner": "home",
+     "reasoning": "Outcome lens: the raw prompt is a casual quality question; a capable agent would already read the function and give an opinion, so the gains available are grounding (read callers), verified findings, a clear verdict, and not editing code.\n\nRewrite B adds exactly those: read the function and its direct callers in full, verify each finding against the actual code before reporting, give a clear verdict, report only. It sizes the review to \"the dimensions it warrants\" and states the \"function in focus\" guess as an explicit assumption. This should yield a more accurate review with fewer false positives, proportionate to the question. Moderately better than raw: +2.\n\nRewrite A has the same grounding and review-only guard, but imposes a fixed seven-criterion checklist (performance, design, error handling, test coverage and so on) regardless of the function. It also mandates a strengths list, severity-ordered problems with line references, and example code for every suggested improvement. For a casual \"is this any good?\" that pushes the agent toward a bloated, padded audit with manufactured findings to fill each category, burying the verdict. It has no verification step for findings, so more surface area means more speculative claims. The grounding gains are roughly cancelled by the over-engineering and invented deliverables: 0.\n\nB wins."
+    },
+    {
+     "lens": "right-sizing",
+     "winner": "home",
+     "reasoning": "The raw prompt is a short, conversational request for an opinion on one function. A capable agent would already read the function and give a verdict, so the room for improvement is small and the main risk is over-inflation.\n\nRewrite A bolts a seven-category audit checklist onto it (correctness, readability, design, error handling, performance, conventions, test coverage). It also mandates a fixed deliverable: verdict, strengths list, severity-ordered problems with line references, and example code for every suggested improvement. For a quick \"is this any good?\" that is disproportionate. It forces filler in categories that may not matter for the function, and requiring example code per issue plus reading the tests inflates a casual review into a formal audit. It does get the scope limit, the review-only constraint and the \"which function\" resolution right, which keeps it from being worse than mildly negative.\n\nRewrite B keeps the original question and adds only the instructions that plausibly improve the result: read the function and its direct callers first, review across \"the dimensions it warrants\" (which lets the agent size the review to the function), verify each finding against the code, give a clear verdict, and do not edit. It states the \"this function\" assumption explicitly rather than burying it. The length and ceremony stay proportionate to the request. The gain is modest because the baseline agent would do much of this anyway, but verification of findings and the no-edit guard are real improvements without friction.\n\nB wins on right-sizing."
+    },
+    {
+     "lens": "intent-fidelity",
+     "winner": "home",
+     "reasoning": "Intent-fidelity lens. The raw prompt is a casual request for an opinion on one function; its only real ambiguity is which function \"this\" refers to.\n\nRewrite A (-1): It keeps the review-only constraint and the single-function scope, which is right. But it turns a quick judgment call into a fixed seven-category audit (performance, coupling, test coverage, error handling and so on) regardless of whether the function warrants it. It also invents deliverables the user never asked for: a strengths list, severity-ordered problems with line references, and example code for every suggested improvement. Reading existing tests and assessing coverage widens the scope further. The referent of \"this function\" is resolved inside a parenthetical rather than flagged as an assumption. The likely result is a long, padded report with filler findings in categories that do not apply, which is moderately worse than the raw prompt for a casual question.\n\nRewrite B (+2): It keeps the user's question verbatim and adds only things that sharpen it: read the function and its direct callers first, review across the dimensions \"it warrants\" (sized to the function, not a fixed checklist), verify each finding against the actual code, give a clear verdict, and do not edit. It names the referent of \"this function\" explicitly as an assumption, so the ambiguity is visible and correctable instead of silently resolved. It invents no output format or extra deliverables. One small flaw: \"do not touch the rest\" is redundant with the report-only line. It does not ask for clarification outright, but in a session with a function in focus, proceeding on a stated assumption is the reasonable move.\n\nB wins: it sharpens the intent without fabricating requirements, while A over-engineers a small request."
+    }
+   ]
+  }
+ ]
+}
