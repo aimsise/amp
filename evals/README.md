@@ -14,7 +14,7 @@ regressions when amp's spec changes.
   **suppression** (trivial, social, ambiguous — where over-optimizing *hurts*) and
   **amplification** (implement, debug, design, research, review — where the rewrite
   should add real value).
-- `results.md` — latest verdict and the full 3-run before/after.
+- `results.md` — final per-category results, verdict, and caveats.
 
 ## Run it
 
